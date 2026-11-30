@@ -1,0 +1,83 @@
+{
+  "_meta": {
+    "algorover/view": {
+      "view_id": "view_00000000000000000000000000000009"
+    }
+  },
+  "content": [
+    {
+      "text": "AlgoRover incident view: ready.",
+      "type": "text"
+    }
+  ],
+  "structuredContent": {
+    "access": "owner",
+    "conflict": false,
+    "kind": "incident",
+    "model_summary": "",
+    "revision": 2,
+    "state": {
+      "explanation": {
+        "effect_guidance": "Nothing changed.",
+        "evidence_count": 1,
+        "failure": {
+          "category": null,
+          "code": "market_data_network_unreachable",
+          "diagnostic_id": null,
+          "effect": "known_no_effect",
+          "recovery": "retry_later",
+          "retry_safe": true
+        },
+        "gaps": [],
+        "matches": [
+          {
+            "actions": [
+              "Check the VPN."
+            ],
+            "category": "network",
+            "cause": "The exchange API could not be reached.",
+            "confidence": "owner_classified",
+            "title": "Exchange unreachable",
+            "verify": "Run again."
+          }
+        ],
+        "subject": {
+          "code": "market_data_network_unreachable",
+          "effect": "known_no_effect",
+          "job_ref": "job_aaaaaaaaaaaaaaaaaaaaaaaa",
+          "kind": "backtest.start",
+          "mode": null,
+          "occurred_at": "2026-10-15T00:00:00Z",
+          "phase": "job_execute",
+          "reference": "job_aaaaaaaaaaaaaaaaaaaaaaaa",
+          "source": "product_job",
+          "state": "failed",
+          "strategy": "trend_alpha",
+          "venue": null
+        }
+      },
+      "failures": [
+        {
+          "code": "market_data_network_unreachable",
+          "effect": "known_no_effect",
+          "job_ref": "job_aaaaaaaaaaaaaaaaaaaaaaaa",
+          "kind": "backtest.start",
+          "mode": null,
+          "occurred_at": "2026-10-15T00:00:00Z",
+          "phase": "job_execute",
+          "reference": "job_aaaaaaaaaaaaaaaaaaaaaaaa",
+          "source": "product_job",
+          "state": "failed",
+          "strategy": "trend_alpha",
+          "venue": null
+        }
+      ],
+      "reference": "job_aaaaaaaaaaaaaaaaaaaaaaaa",
+      "refreshed_at": 1800000030.0,
+      "truncated": false,
+      "unavailable": null
+    },
+    "status": "ready",
+    "view_id": "view_00000000000000000000000000000009"
+  }
+}

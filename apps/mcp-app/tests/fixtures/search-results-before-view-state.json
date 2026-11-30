@@ -1,0 +1,16 @@
+{
+  "release": "up to 1.3.17, algorover_strategy_search result (unchanged by ADR 0020)",
+  "structuredContent": {
+    "schema": "algorover-strategy-search-results-v1", "profile": "live",
+    "request": {"query": "稳健趋势策略", "locale": "zh-CN", "diversity": "none", "limit": 1},
+    "result": {"contract_version": "2.1", "catalog_generation": 18, "search_snapshot_id": "snap_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "snapshot_at": "2026-09-18T09:00:00Z",
+      "candidate_count": 12, "has_more": true, "next_cursor": "opaque", "facets": {}, "applied_filters": {"asset": ["BTC"]},
+      "unsupported_constraints": [], "needs_clarification": [], "relaxed_filters": [], "no_good_match": false,
+      "strategies": [{"slug": "steady-momentum", "version": "1.2.0", "content_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "name": "Steady Momentum", "summary": "使用较慢的动量信号控制换手。", "content_locale": "zh-CN",
+        "metrics": {"cumulative_return_pct": 31.7, "annualized_return_pct": 17.6, "max_drawdown_pct": 7.4, "sharpe": 1.49, "capacity_usd": 250000},
+        "compatibility": {"assets": ["BTC"], "quote_assets": ["USDT"], "venues": ["binance"], "data_types": ["ohlcv"], "timeframes": ["4h"], "strategy_family": "momentum",
+          "profit_styles": ["trend"], "directionality": "long_short", "risk_profile": "conservative", "required_leverage": 1.5, "shorting_required": true},
+        "warnings": []}]}
+  }
+}

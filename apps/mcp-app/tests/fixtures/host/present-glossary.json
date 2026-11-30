@@ -1,0 +1,31 @@
+{
+  "_meta": {
+    "algorover/view": {
+      "kind": "glossary",
+      "view_id": "view_00000000000000000000000000000013"
+    }
+  },
+  "content": [
+    {
+      "text": "AlgoRover metric glossary shown for: sharpe, max_drawdown_pct, order_fraction.",
+      "type": "text"
+    }
+  ],
+  "structuredContent": {
+    "access": "owner",
+    "conflict": false,
+    "kind": "glossary",
+    "model_summary": "",
+    "revision": 0,
+    "state": {
+      "locale": "zh-CN",
+      "metrics": [
+        "sharpe",
+        "max_drawdown_pct",
+        "order_fraction"
+      ]
+    },
+    "status": "ready",
+    "view_id": "view_00000000000000000000000000000013"
+  }
+}

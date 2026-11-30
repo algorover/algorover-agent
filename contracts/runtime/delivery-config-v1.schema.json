@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://algorover.ai/contracts/runtime-delivery-config-v1.schema.json",
+  "title": "AlgoRover Two-Environment Delivery Configuration V1",
+  "type": "object",
+  "required": ["schema", "environments", "products"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "algorover-delivery-config-v1"},
+    "environments": {
+      "type": "object", "required": ["local", "production"], "additionalProperties": false,
+      "properties": {"local": {"$ref": "#/$defs/environment"}, "production": {"$ref": "#/$defs/environment"}}
+    },
+    "products": {
+      "type": "object", "required": ["live"], "additionalProperties": false,
+      "properties": {"live": {"$ref": "#/$defs/product"}}
+    }
+  },
+  "$defs": {
+    "environment": {
+      "type": "object",
+      "required": ["kind", "base_url", "channel", "marketplace_origin", "display_suffix", "live_dashboard_port", "runtime_root", "state_root", "server_storage_root", "strategy_source", "strategy_dataset_catalog", "strategy_slugs", "supported_runtime_targets", "r2"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {"enum": ["local", "remote"]}, "base_url": {"type": ["string", "null"]},
+        "channel": {"enum": ["local", "production"]}, "marketplace_origin": {"type": "string"},
+        "display_suffix": {"type": "string"}, "live_dashboard_port": {"type": "integer"},
+        "runtime_root": {"type": "string"}, "state_root": {"type": "string"}, "server_storage_root": {"type": ["string", "null"]},
+        "strategy_source": {"enum": ["repository", "remote_marketplace"]}, "strategy_dataset_catalog": {"type": ["string", "null"]},
+        "strategy_selection": {"type": "string", "enum": ["repository_incremental"]},
+        "strategy_slugs": {"type": ["array", "null"], "items": {"type": "string"}, "uniqueItems": true},
+        "supported_runtime_targets": {"type": ["array", "null"], "items": {"type": "string", "pattern": "^(macos-(arm64|x86_64)|windows-amd64|linux-amd64-glibc235)-cp(3(1[2-9]|[2-9][0-9]|[1-9][0-9]{2,})|[4-9][0-9]+)$"}, "uniqueItems": true},
+        "r2": {"type": ["object", "null"]}
+      }
+    },
+    "product": {
+      "type": "object", "required": ["production_plugin", "local_plugin", "template", "production_mcp_server", "local_mcp_server", "local_marketplace", "channel_port", "repository_prefix"], "additionalProperties": false,
+      "properties": {
+        "production_plugin": {"type": "string"}, "local_plugin": {"type": "string"}, "template": {"type": "string"},
+        "production_mcp_server": {"type": "string"}, "local_mcp_server": {"type": "string"}, "local_marketplace": {"type": "string"},
+        "channel_port": {"type": "integer", "minimum": 1024, "maximum": 65535}, "repository_prefix": {"const": "live"}
+      }
+    }
+  }
+}

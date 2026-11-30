@@ -1,0 +1,5 @@
+{
+  "release": "up to 1.3.17 (before ADR 0020), algorover_result_state output: no outcome, no expires_at",
+  "structuredContent": {"result_ref": "rr_abcdefghijklmnopqrstuvwx", "revision": 2, "state": "resolved",
+    "snapshot": {"kind": "attended_confirmation", "title": "Start trading instance", "summary": "Started.", "resource_refs": ["si_abcdefghijklmnopqrst"]}}
+}

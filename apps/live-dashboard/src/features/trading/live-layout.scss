@@ -1,0 +1,563 @@
+.card-head {
+	min-height: 58px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 15px 18px;
+	border-bottom: 1px solid var(--divider);
+
+	h2 {
+		margin: 0;
+		font-size: 16px;
+		font-weight: 600;
+		line-height: 24px;
+		letter-spacing: 0;
+	}
+
+	p {
+		margin: 4px 0 0;
+		color: var(--text-muted);
+		font-size: 12px;
+		line-height: 20px;
+	}
+}
+
+.live-page {
+	display: grid;
+
+	/* One column no wider than the page: wide rows (account tiles, tables) scroll inside themselves. */
+	grid-template-columns: minmax(0, 1fr);
+	gap: 18px;
+}
+
+.live-intro {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 12px 16px;
+
+	> :first-child {
+		flex: 1 1 32rem;
+		min-width: 0;
+	}
+
+	h2 {
+		margin: 0;
+		font-size: 30px;
+		font-weight: 700;
+		letter-spacing: -0.8px;
+		line-height: 36px;
+	}
+
+	p:last-child {
+		margin: 8px 0 0;
+		color: var(--text-muted);
+		font-size: 12px;
+		line-height: 20px;
+	}
+}
+
+.live-intro-status {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.live-count {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	border-radius: 4px;
+	padding: 7px 10px;
+	background: var(--hover);
+	color: var(--brand-text);
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 20px;
+	white-space: nowrap;
+}
+
+.live-count i {
+	flex: none;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+.runtime-panel {
+	overflow: hidden;
+	border: 1px solid var(--divider);
+	border-radius: 14px;
+	background: var(--surface);
+	box-shadow: none;
+
+	.card-head {
+		border-bottom: 0;
+		padding-bottom: 0;
+	}
+}
+
+.runtime-metrics {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	margin: 16px 17px;
+	border: 1px solid var(--divider);
+	border-radius: 8px;
+	overflow: hidden;
+
+	> div {
+		display: grid;
+		gap: 4px;
+		padding: 11px 13px;
+		border-right: 1px solid var(--divider);
+
+		&:last-child {
+			border-right: 0;
+		}
+	}
+
+	span {
+		color: var(--text-muted);
+		font-size: 12px;
+		line-height: 20px;
+	}
+
+	b {
+		font-size: 17px;
+		font-weight: 600;
+		letter-spacing: -0.35px;
+		font-variant-numeric: tabular-nums;
+	}
+}
+
+.runtime-data {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0;
+	border-top: 1px solid var(--divider);
+}
+
+.runtime-table {
+	padding: 13px 17px;
+	border-bottom: 1px solid var(--divider);
+
+	&:last-child {
+		border-bottom: 0;
+	}
+
+	.runtime-table-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		margin-bottom: 9px;
+	}
+
+	h3 {
+		margin: 0;
+		font-size: 12px;
+		line-height: 20px;
+	}
+
+	.runtime-pagination {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+
+		button {
+			height: 26px;
+			padding: 0 9px;
+		}
+	}
+
+	p {
+		margin: 0;
+		color: var(--text-disabled);
+		font-size: 12px;
+		line-height: 20px;
+	}
+
+	.runtime-pagination-error {
+		margin-top: 8px;
+		color: var(--negative);
+	}
+
+	table {
+		min-width: 540px;
+	}
+
+	th,
+	td {
+		white-space: nowrap;
+	}
+
+	/* An order filled in several fills opens to them (the fills table). */
+	.runtime-fill-toggle {
+		height: 20px;
+		margin-left: 6px;
+		padding: 0 6px;
+		gap: 4px;
+		color: var(--text-muted);
+		font-size: 12px;
+
+		svg {
+			width: 10px;
+			height: 10px;
+		}
+
+		svg.collapsed {
+			transform: rotate(-90deg);
+		}
+	}
+
+	.runtime-fill-detail td {
+		color: var(--text-muted);
+	}
+}
+
+.runtime-note {
+	margin: 0;
+	padding: 0 17px 12px;
+	color: var(--text-muted);
+	font-size: 12px;
+	line-height: 20px;
+}
+
+.runtime-warning {
+	display: grid;
+	gap: 4px;
+	margin: 0;
+	padding: 10px 17px;
+	border-top: 1px solid var(--warning-border);
+	background: var(--warning-soft);
+	color: var(--warning);
+	font-size: 12px;
+	line-height: 20px;
+
+	> p {
+		margin: 0;
+	}
+}
+
+/* Account switcher: live or demo, then one card per account; the selected account is shown below. */
+.live-count.attention {
+	color: var(--negative);
+}
+
+/* The platform is busy on the account (a flatten, a reconnect, a position to confirm): amber, not red. */
+.live-count.working {
+	color: var(--warning);
+}
+
+.live-attention {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	border: 1px solid var(--negative-border);
+	border-radius: 8px;
+	padding: 9px 12px;
+	background: var(--negative-soft);
+	color: var(--text);
+	font-size: 12px;
+	line-height: 20px;
+
+	i {
+		width: 8px;
+		height: 8px;
+		flex: none;
+		border-radius: 50%;
+		background: var(--negative);
+	}
+
+	button {
+		margin-left: auto;
+		border: 1px solid var(--control-border);
+		border-radius: 6px;
+		padding: 3px 10px;
+		background: var(--surface-input);
+		color: var(--text);
+		font-weight: 500;
+		white-space: nowrap;
+		cursor: pointer;
+	}
+}
+
+/* A warning that needs no action on an account (this computer is low on memory): amber. */
+.live-attention.working {
+	border-color: var(--warning-border);
+	background: var(--warning-soft);
+
+	i {
+		background: var(--warning);
+	}
+}
+
+.live-switcher {
+	display: grid;
+	gap: 12px;
+	border: 1px solid var(--divider);
+	border-radius: 14px;
+	padding: 12px;
+	background: var(--surface);
+}
+
+.live-switcher-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+
+.live-switcher-hint {
+	color: var(--text-muted);
+	font-size: 12px;
+	line-height: 20px;
+}
+
+.live-segment {
+	display: inline-flex;
+	gap: 2px;
+	border: 1px solid var(--divider);
+	border-radius: 999px;
+	padding: 3px;
+	background: var(--surface-input);
+
+	button {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		border: 0;
+		border-radius: 999px;
+		padding: 6px 14px;
+		background: transparent;
+		color: var(--text-muted);
+		font-size: 14px;
+		font-weight: 500;
+		line-height: 20px;
+		cursor: pointer;
+	}
+
+	button[aria-pressed="true"] {
+		background: var(--selected);
+		color: var(--text);
+	}
+}
+
+.live-segment-count {
+	border-radius: 999px;
+	padding: 0 6px;
+	background: var(--brand-soft);
+	color: var(--brand-text);
+	font-size: 12px;
+	line-height: 20px;
+
+	&.attention {
+		background: var(--negative-soft);
+		color: var(--negative);
+	}
+
+	&.working {
+		background: var(--warning-soft);
+		color: var(--warning);
+	}
+}
+
+.live-accounts {
+	display: flex;
+	gap: 10px;
+	overflow-x: auto;
+	padding-bottom: 2px;
+	scroll-snap-type: x proximity;
+}
+
+.live-account {
+	display: grid;
+	flex: 0 0 auto;
+	gap: 4px;
+	min-width: 168px;
+	border: 1px solid var(--divider);
+	border-radius: 12px;
+	padding: 10px 12px;
+	background: var(--canvas);
+	color: inherit;
+	text-align: left;
+	cursor: pointer;
+	scroll-snap-align: start;
+	transition:
+		border-color 0.15s,
+		box-shadow 0.15s;
+
+	&:hover {
+		border-color: var(--border-strong);
+	}
+
+	&[aria-selected="true"] {
+		border-color: var(--brand-text);
+		box-shadow: 0 0 0 3px var(--brand-soft);
+	}
+
+	&.idle:not([aria-selected="true"]) {
+		opacity: 0.62;
+	}
+}
+
+.live-account-top {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+}
+
+.live-account-state {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--text-muted);
+	font-size: 12px;
+	line-height: 20px;
+
+	i {
+		width: 8px;
+		height: 8px;
+		flex: none;
+		border-radius: 50%;
+		background: var(--text-disabled);
+	}
+
+	.active & i {
+		background: var(--brand);
+		box-shadow: 0 0 0 3px var(--brand-soft);
+	}
+
+	/* Positions or orders left with no strategy running: not the green of a running one, not dimmed either. */
+	.holding & {
+		color: var(--text-secondary);
+	}
+
+	.holding & i {
+		background: var(--warning);
+		box-shadow: 0 0 0 3px var(--warning-soft);
+	}
+
+	/* The platform is on it (flattening, reconnecting, confirming a position): amber like holding, read as progress. */
+	.working & {
+		color: var(--warning);
+	}
+
+	.working & i {
+		background: var(--warning);
+		box-shadow: 0 0 0 3px var(--warning-soft);
+	}
+
+	.attention & {
+		color: var(--negative);
+		font-weight: 600;
+	}
+
+	.attention & i {
+		background: var(--negative);
+		box-shadow: 0 0 0 3px var(--negative-soft);
+	}
+}
+
+.live-account-equity {
+	font-size: 14px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.live-account-pnl {
+	font-size: 12px;
+	line-height: 16px;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Live trades real money: its tag stands out from demo's. */
+.live-mode-tag {
+	border-radius: 4px;
+	padding: 0 6px;
+	background: var(--hover);
+	color: var(--text-secondary);
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 20px;
+
+	&.live {
+		color: var(--warning);
+	}
+}
+
+.live-groups {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+
+	button {
+		border: 1px solid var(--divider);
+		border-radius: 999px;
+		padding: 4px 12px;
+		background: var(--surface-input);
+		color: var(--text-muted);
+		font-size: 12px;
+		font-weight: 500;
+		line-height: 20px;
+		cursor: pointer;
+
+		span {
+			color: var(--text-disabled);
+			font-weight: 500;
+		}
+	}
+
+	button[aria-pressed="true"] {
+		background: var(--selected);
+		color: var(--text);
+
+		span {
+			color: var(--text-secondary);
+		}
+	}
+}
+
+/* Holds the idle account's Empty state (Pilo art, label, detail, actions). */
+.live-idle {
+	border: 1px solid var(--divider);
+	border-radius: 14px;
+	background: var(--surface);
+}
+
+/* The account's data tables as line tabs (TabsList variant="line"); each table's own heading is the tab's label. */
+.live-data-tablist {
+	padding: 0 8px;
+
+	[data-slot="tabs-trigger"] {
+		flex: none;
+
+		span {
+			color: var(--text-disabled);
+			font-size: 12px;
+			font-weight: 500;
+		}
+	}
+}
+
+.live-data-tabs .runtime-data {
+	border-top: 0;
+}
+
+.live-data-tabs .runtime-table-head h3 {
+	display: none;
+}
+
+@media (max-width: 560px) {
+	.live-attention {
+		flex-wrap: wrap;
+
+		button {
+			margin-left: 0;
+		}
+	}
+}

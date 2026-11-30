@@ -1,0 +1,5 @@
+{
+  "release": "ADR 0020: the Host issues the view",
+  "structuredContent": {"schema": "algorover-strategy-onboarding-v1", "profile": "live", "locale": "en", "questionnaire_version": "2.0", "view_id": "view_0123456789abcdef0123456789abcdef"},
+  "_meta": {"algorover/view": {"view_id": "view_0123456789abcdef0123456789abcdef"}}
+}

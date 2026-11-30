@@ -1,0 +1,313 @@
+{
+  "commands": {
+    "account": [
+      "engine.archive_and_rebind",
+      "exposure.adopt",
+      "exposure.flatten",
+      "instance.delete",
+      "instance.entitlement_update",
+      "instance.halt",
+      "instance.prepare",
+      "instance.release_halt",
+      "instance.set_desired",
+      "instance.start"
+    ],
+    "service": [
+      "engine.restart",
+      "power.resumed",
+      "service.drain",
+      "service.resume_after_upgrade",
+      "settings.set"
+    ]
+  },
+  "environments": [
+    "production",
+    "local"
+  ],
+  "errors": {
+    "arguments_invalid": {
+      "retry_safe": false
+    },
+    "command_not_found": {
+      "retry_safe": false
+    },
+    "configuration_invalid": {
+      "retry_safe": false
+    },
+    "credential_check_failed": {
+      "retry_safe": false
+    },
+    "credentials_missing": {
+      "retry_safe": false
+    },
+    "engine_unavailable": {
+      "retry_safe": true
+    },
+    "entitlement_expired": {
+      "retry_safe": false
+    },
+    "entitlement_required": {
+      "retry_safe": false
+    },
+    "environment_mismatch": {
+      "retry_safe": false
+    },
+    "exposure_conflict": {
+      "retry_safe": false
+    },
+    "idempotency_conflict": {
+      "retry_safe": false
+    },
+    "idempotency_key_required": {
+      "retry_safe": false
+    },
+    "instance_limit_reached": {
+      "retry_safe": false
+    },
+    "instance_not_found": {
+      "retry_safe": false
+    },
+    "instance_state_conflict": {
+      "retry_safe": false
+    },
+    "instrument_not_listed": {
+      "retry_safe": false
+    },
+    "internal_error": {
+      "retry_safe": false
+    },
+    "journal_unavailable": {
+      "retry_safe": false
+    },
+    "position_mode_account_switching": {
+      "retry_safe": true
+    },
+    "position_mode_account_unsupported": {
+      "retry_safe": false
+    },
+    "position_mode_mismatch": {
+      "retry_safe": false
+    },
+    "position_mode_permission_denied": {
+      "retry_safe": false
+    },
+    "position_mode_unreadable": {
+      "retry_safe": true
+    },
+    "prepared_intent_expired": {
+      "retry_safe": false
+    },
+    "prepared_intent_not_found": {
+      "retry_safe": false
+    },
+    "protocol_invalid_message": {
+      "retry_safe": false
+    },
+    "read_only_connection": {
+      "retry_safe": false
+    },
+    "strategy_contract_unsupported": {
+      "retry_safe": false
+    },
+    "strategy_not_installed": {
+      "retry_safe": false
+    },
+    "strategy_package_changed": {
+      "retry_safe": false
+    },
+    "trading_service_busy": {
+      "retry_safe": true
+    },
+    "trading_service_unavailable": {
+      "retry_safe": true
+    },
+    "trading_service_version_mismatch": {
+      "retry_safe": false
+    },
+    "unknown_request": {
+      "retry_safe": false
+    },
+    "venue_account_mismatch": {
+      "retry_safe": false
+    },
+    "venue_capability_insufficient": {
+      "retry_safe": false
+    },
+    "venue_listing_unavailable": {
+      "retry_safe": true
+    }
+  },
+  "event_types": [
+    "account.balance_changed",
+    "account.rebound",
+    "command.state_changed",
+    "contract_violation",
+    "engine.state_changed",
+    "exposure.changed",
+    "fill.commission_corrected",
+    "fill.recorded",
+    "instance.admission_changed",
+    "instance.risk_changed",
+    "instance.state_changed",
+    "intent.changed",
+    "position.closed",
+    "reconcile.check",
+    "reconcile.completed",
+    "reconcile.discrepancy",
+    "stop_policy_suppressed",
+    "strategy.order_blocked",
+    "strategy_state_too_large"
+  ],
+  "major": 1,
+  "max_message_bytes": 1048576,
+  "minor": 20,
+  "protocol": "algorover-trading",
+  "queries": {
+    "account": [
+      "command.get",
+      "engine.get",
+      "events.list",
+      "fills.list",
+      "instance.get",
+      "logs.tail",
+      "market.view",
+      "orders.list",
+      "positions.list",
+      "prepared.get",
+      "state.snapshot"
+    ],
+    "service": [
+      "service.status",
+      "settings.get"
+    ]
+  },
+  "read_only_allowed": [
+    "command.get",
+    "engine.get",
+    "events.list",
+    "fills.list",
+    "instance.get",
+    "logs.tail",
+    "market.view",
+    "orders.list",
+    "positions.list",
+    "prepared.get",
+    "service.drain",
+    "service.status",
+    "settings.get",
+    "state.snapshot"
+  ],
+  "service_event_types": [
+    "service.engine_changed",
+    "service.memory_changed",
+    "service.power_changed",
+    "service.state_changed"
+  ],
+  "state_object": {
+    "action": {
+      "blocked": {
+        "nullable": true,
+        "required": [
+          "code",
+          "parameters"
+        ]
+      },
+      "danger": [
+        "normal",
+        "danger"
+      ],
+      "required": [
+        "action",
+        "operation",
+        "arguments",
+        "requires_confirmation",
+        "danger",
+        "blocked"
+      ]
+    },
+    "reason": {
+      "nullable": true,
+      "required": [
+        "code",
+        "parameters"
+      ]
+    },
+    "required": [
+      "state",
+      "reason",
+      "since",
+      "actions"
+    ]
+  },
+  "states": {
+    "command": [
+      "accepted",
+      "executing",
+      "applied",
+      "rejected",
+      "failed"
+    ],
+    "engine": [
+      "starting",
+      "standby",
+      "connecting",
+      "syncing",
+      "ready",
+      "degraded",
+      "draining",
+      "failed"
+    ],
+    "exposure": [
+      "syncing",
+      "flat",
+      "owned",
+      "unattributed"
+    ],
+    "instance_actual": [
+      "pending",
+      "starting",
+      "running",
+      "stopping",
+      "flattening",
+      "stopped",
+      "failed"
+    ],
+    "instance_desired": [
+      "running",
+      "stopped"
+    ],
+    "intent": [
+      "new",
+      "submitting",
+      "accepted",
+      "partially_filled",
+      "filled",
+      "cancelled",
+      "rejected",
+      "expired",
+      "unresolved"
+    ],
+    "power_inhibit": [
+      "active",
+      "partial",
+      "inactive",
+      "unavailable"
+    ],
+    "risk_mode": [
+      "normal",
+      "reduce_only",
+      "halted"
+    ],
+    "service": [
+      "stopped",
+      "starting",
+      "running",
+      "degraded",
+      "stopping"
+    ],
+    "stop_policy": [
+      "keep",
+      "flatten"
+    ]
+  }
+}

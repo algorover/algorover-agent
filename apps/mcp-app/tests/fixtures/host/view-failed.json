@@ -1,0 +1,43 @@
+{
+  "_meta": {
+    "algorover/view": {
+      "view_id": "view_00000000000000000000000000000003"
+    }
+  },
+  "content": [
+    {
+      "text": "AlgoRover onboarding view: failed.",
+      "type": "text"
+    }
+  ],
+  "structuredContent": {
+    "access": "owner",
+    "conflict": false,
+    "kind": "onboarding",
+    "model_summary": "",
+    "revision": 9,
+    "state": {
+      "answers": {
+        "allocation_band": "25k_100k",
+        "holding_period": "multi_day",
+        "max_drawdown_pct": 15,
+        "pain_point": "loss_streak",
+        "profit_style": "trend",
+        "trading_mode": "long_short_low_leverage",
+        "universe": "majors"
+      },
+      "dashboard_opened": [],
+      "locale": "zh-CN",
+      "profile": "live",
+      "questionnaire_version": "2.0",
+      "recommendation": {
+        "code": "rate_limited",
+        "retry_safe": true,
+        "status": "failed"
+      },
+      "step": 7
+    },
+    "status": "failed",
+    "view_id": "view_00000000000000000000000000000003"
+  }
+}

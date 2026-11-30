@@ -1,0 +1,14 @@
+{
+  "release": "ADR 0020: result_ref also in structuredContent (hosts that drop _meta); metadata adds expires_at",
+  "structuredContent": {"presented": true, "result_ref": "rr_abcdefghijklmnopqrstuvwx"},
+  "_meta": {
+    "openai/outputTemplate": "ui://algorover/runtime-confirmation-v1/4444444444444444444444444444444444444444444444444444444444444444.html",
+    "algorover/confirmation": {
+      "result_ref": "rr_abcdefghijklmnopqrstuvwx",
+      "revision": 0,
+      "binding_id": "binding_abcdefghijklmnopqrstuvwx",
+      "snapshot": {"kind": "attended_confirmation", "title": "Stop trading instance", "summary": "Stop si_abcdefghijklmnopqrst.", "resource_refs": ["si_abcdefghijklmnopqrst"]},
+      "expires_at": "2026-10-15T09:00:00Z"
+    }
+  }
+}

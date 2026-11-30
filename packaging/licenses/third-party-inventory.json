@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "runtime_lock": "algorover-runtime-v1",
+  "packages": [
+    {"name":"click","version":"8.4.2","license":"BSD-3-Clause"},
+    {"name":"colorama","version":"0.4.6","license":"BSD-3-Clause"},
+    {"name":"fsspec","version":"2026.2.0","license":"BSD-3-Clause"},
+    {"name":"msgspec","version":"0.21.1","license":"BSD-3-Clause"},
+    {"name":"nautilus-trader","version":"1.228.0","license":"LGPL-3.0-or-later"},
+    {"name":"numpy","version":"2.5.2","license":"BSD-3-Clause AND bundled notices"},
+    {"name":"pandas","version":"2.3.3","license":"BSD-3-Clause"},
+    {"name":"portion","version":"2.6.2","license":"LGPL-3.0-or-later"},
+    {"name":"pyarrow","version":"25.0.1","license":"Apache-2.0"},
+    {"name":"python-dateutil","version":"2.9.0.post0","license":"Apache-2.0 OR BSD-3-Clause"},
+    {"name":"pytz","version":"2026.3.post1","license":"MIT"},
+    {"name":"six","version":"1.17.0","license":"MIT"},
+    {"name":"sortedcontainers","version":"2.4.0","license":"Apache-2.0"},
+    {"name":"tqdm","version":"4.70.0","license":"MPL-2.0 AND MIT"},
+    {"name":"tzdata","version":"2026.3","license":"Apache-2.0"},
+    {"name":"uvloop","version":"0.22.1","license":"MIT OR Apache-2.0"}
+  ]
+}

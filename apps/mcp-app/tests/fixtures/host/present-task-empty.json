@@ -1,0 +1,67 @@
+{
+  "_meta": {
+    "algorover/view": {
+      "kind": "task",
+      "view_id": "view_00000000000000000000000000000015"
+    }
+  },
+  "content": [
+    {
+      "text": "AlgoRover task of this conversation: no strategy chosen yet. Start from the user's needs (onboarding or a search).",
+      "type": "text"
+    }
+  ],
+  "structuredContent": {
+    "access": "owner",
+    "conflict": false,
+    "kind": "task",
+    "model_summary": "",
+    "revision": 0,
+    "state": {
+      "history": [],
+      "profile": "live",
+      "projection": {
+        "read_at": "2027-01-15T08:00:30Z",
+        "signed_in": true
+      },
+      "recommendation": null,
+      "refreshed_at": 1800000030.0,
+      "stages": [
+        {
+          "stage": "needs",
+          "status": "current"
+        },
+        {
+          "stage": "recommend",
+          "status": "todo"
+        },
+        {
+          "stage": "backtest",
+          "status": "todo"
+        },
+        {
+          "stage": "configure",
+          "status": "todo"
+        },
+        {
+          "stage": "account",
+          "status": "done"
+        },
+        {
+          "stage": "confirm",
+          "status": "todo"
+        },
+        {
+          "stage": "run",
+          "status": "todo"
+        }
+      ],
+      "steps": {},
+      "strategy": null,
+      "timeline": [],
+      "updated_at": "2027-01-15T08:00:30Z"
+    },
+    "status": "ready",
+    "view_id": "view_00000000000000000000000000000015"
+  }
+}

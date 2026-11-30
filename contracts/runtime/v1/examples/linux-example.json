@@ -1,0 +1,92 @@
+{
+  "payload": {
+    "archive_sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "archive_size": 65536,
+    "capabilities": {
+      "async_job_fixture": {
+        "available": true,
+        "reason": null
+      },
+      "catalog": {
+        "available": true,
+        "reason": null
+      },
+      "longbridge": {
+        "available": false,
+        "reason": "linux_initial_release_disabled"
+      },
+      "nautilus": {
+        "available": true,
+        "reason": null
+      }
+    },
+    "components": [
+      {
+        "name": "algorover-host",
+        "tree_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        "version": "0.1.0"
+      },
+      {
+        "name": "python-runtime",
+        "tree_digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        "version": "3.12.12"
+      }
+    ],
+    "contract_version": {
+      "major": 1,
+      "minor": 0
+    },
+    "files": [
+      {
+        "executable": false,
+        "kind": "file",
+        "path": "SBOM.spdx.json",
+        "sha256": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+        "size": 1024
+      },
+      {
+        "executable": true,
+        "kind": "file",
+        "path": "bin/algorover-host",
+        "sha256": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+        "size": 4096
+      },
+      {
+        "executable": true,
+        "kind": "file",
+        "path": "runtime/python/bin/python3",
+        "sha256": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+        "size": 8192
+      }
+    ],
+    "operation_registry_digest": "sha256:387139ce1d0fdf8102a3aaa77253ec541b9d89d99c8d164b57a04ce05ce35108",
+    "profiles": [
+      "live"
+    ],
+    "python": {
+      "abi": "cp312",
+      "executable": "runtime/python/bin/python3",
+      "implementation": "cpython",
+      "isolated": true,
+      "user_site_enabled": false,
+      "version": "3.12.12"
+    },
+    "release_version": "0.1.0",
+    "sbom": {
+      "format": "spdx_json",
+      "path": "SBOM.spdx.json",
+      "sha256": "sha256:4444444444444444444444444444444444444444444444444444444444444444"
+    },
+    "schema": "algorover-runtime-manifest-v1",
+    "symlink_policy": "dereference_and_forbid",
+    "target": {
+      "arch": "amd64",
+      "archive_format": "tar_zstd",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.35",
+      "minimum_os_version": "ubuntu-22.04",
+      "os": "linux"
+    }
+  },
+  "runtime_id": "sha256:507a20161f6fa00791a9131d8702dfc3880c078f644ab7360053002ab3012387"
+}

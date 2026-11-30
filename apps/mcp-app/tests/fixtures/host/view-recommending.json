@@ -1,0 +1,39 @@
+{
+  "_meta": {
+    "algorover/view": {
+      "view_id": "view_00000000000000000000000000000001"
+    }
+  },
+  "content": [
+    {
+      "text": "AlgoRover onboarding view: recommending.",
+      "type": "text"
+    }
+  ],
+  "structuredContent": {
+    "access": "owner",
+    "conflict": false,
+    "kind": "onboarding",
+    "model_summary": "",
+    "revision": 7,
+    "state": {
+      "answers": {
+        "allocation_band": "25k_100k",
+        "holding_period": "multi_day",
+        "max_drawdown_pct": 15,
+        "pain_point": "loss_streak",
+        "profit_style": "trend",
+        "trading_mode": "long_short_low_leverage",
+        "universe": "majors"
+      },
+      "dashboard_opened": [],
+      "locale": "zh-CN",
+      "profile": "live",
+      "questionnaire_version": "2.0",
+      "recommendation": null,
+      "step": 7
+    },
+    "status": "recommending",
+    "view_id": "view_00000000000000000000000000000001"
+  }
+}

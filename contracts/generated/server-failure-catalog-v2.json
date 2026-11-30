@@ -1,0 +1,868 @@
+{
+  "definitions": {
+    "AUTH_REQUIRED": {
+      "category": "unauthenticated",
+      "domain": "auth",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "authentication",
+      "recovery": "reauthenticate",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 401
+    },
+    "BEHAVIOR_EVENT_REJECTED": {
+      "category": "integrity",
+      "domain": "behavior",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "behavior_ingestion",
+      "recovery": "correct_input",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 422
+    },
+    "CATALOG_COVERAGE_INSUFFICIENT": {
+      "category": "conflict",
+      "domain": "catalog",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "recommendation_coverage",
+      "recovery": "correct_input",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 409
+    },
+    "CATALOG_UNAVAILABLE": {
+      "category": "unavailable",
+      "domain": "catalog",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "catalog",
+      "recovery": "retry_later",
+      "retry": {
+        "advised": true,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": true,
+      "status": 503
+    },
+    "CREDENTIALS_NOT_ACCEPTED": {
+      "category": "invalid_argument",
+      "domain": "auth",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "authentication",
+      "recovery": "correct_input",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 400
+    },
+    "CURSOR_STALE": {
+      "category": "conflict",
+      "domain": "catalog",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "catalog_search_cursor",
+      "recovery": "refresh",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 409
+    },
+    "DOWNLOAD_QUOTA_EXCEEDED": {
+      "category": "rate_limited",
+      "domain": "delivery",
+      "effect": "known_no_effect",
+      "parameters": [
+        "retry_after_seconds",
+        "limiting_scopes",
+        "quotas"
+      ],
+      "phase": "download_quota",
+      "recovery": "retry_later",
+      "retry": {
+        "advised": true,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": true,
+      "status": 429
+    },
+    "DOWNLOAD_QUOTA_UNAVAILABLE": {
+      "category": "unavailable",
+      "domain": "delivery",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "download_quota",
+      "recovery": "retry_later",
+      "retry": {
+        "advised": true,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": true,
+      "status": 503
+    },
+    "DOWNLOAD_UNAVAILABLE": {
+      "category": "unavailable",
+      "domain": "delivery",
+      "effect": "unknown",
+      "parameters": [],
+      "phase": "package_delivery",
+      "recovery": "refresh",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": false
+      },
+      "retryable": false,
+      "status": 503
+    },
+    "ENTITLEMENT_REQUIRED": {
+      "category": "forbidden",
+      "domain": "access",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "strategy_access",
+      "recovery": "request_access",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 403
+    },
+    "GOOGLE_CREDENTIAL_INVALID": {
+      "category": "unauthenticated",
+      "domain": "auth",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "authentication_provider",
+      "recovery": "reauthenticate",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 401
+    },
+    "GOOGLE_NOT_CONFIGURED": {
+      "category": "unavailable",
+      "domain": "auth",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "authentication_provider",
+      "recovery": "contact_support",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 503
+    },
+    "GOOGLE_PROVIDER_UNAVAILABLE": {
+      "category": "unavailable",
+      "domain": "auth",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "authentication_provider",
+      "recovery": "retry_later",
+      "retry": {
+        "advised": true,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": true,
+      "status": 503
+    },
+    "IDEMPOTENCY_CONFLICT": {
+      "category": "conflict",
+      "domain": "installation",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "idempotency",
+      "recovery": "review_and_retry",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 409
+    },
+    "IDENTITY_DRIFT": {
+      "category": "integrity",
+      "domain": "publication",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "publication_verification",
+      "recovery": "review_and_retry",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 409
+    },
+    "INSTALLATION_INVALID": {
+      "category": "invalid_argument",
+      "domain": "installation",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "installation",
+      "recovery": "correct_input",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 400
+    },
+    "INSUFFICIENT_SCOPE": {
+      "category": "forbidden",
+      "domain": "auth",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "authorization",
+      "recovery": "request_access",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 403
+    },
+    "INTERNAL_ERROR": {
+      "category": "internal",
+      "domain": "system",
+      "effect": "unknown",
+      "parameters": [],
+      "phase": "internal",
+      "recovery": "contact_support",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": false
+      },
+      "retryable": false,
+      "status": 500
+    },
+    "INVALID_ARGUMENT": {
+      "category": "invalid_argument",
+      "domain": "request",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "request_validation",
+      "recovery": "correct_input",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 400
+    },
+    "INVALID_BEHAVIOR_EVENT": {
+      "category": "invalid_argument",
+      "domain": "behavior",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "behavior_ingestion",
+      "recovery": "correct_input",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 400
+    },
+    "INVALID_EMAIL_CODE": {
+      "category": "unauthenticated",
+      "domain": "auth",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "email_verification",
+      "recovery": "reauthenticate",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 401
+    },
+    "INVALID_EVIDENCE": {
+      "category": "integrity",
+      "domain": "publication",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "publication_validation",
+      "recovery": "correct_input",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 422
+    },
+    "INVALID_PUBLICATION": {
+      "category": "invalid_argument",
+      "domain": "publication",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "publication_validation",
+      "recovery": "correct_input",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 400
+    },
+    "INVALID_REFRESH_TOKEN": {
+      "category": "unauthenticated",
+      "domain": "auth",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "token_refresh",
+      "recovery": "reauthenticate",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 401
+    },
+    "INVALID_REQUEST": {
+      "category": "invalid_argument",
+      "domain": "request",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "request_validation",
+      "recovery": "correct_input",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 400
+    },
+    "INVALID_TOKEN": {
+      "category": "unauthenticated",
+      "domain": "auth",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "authentication",
+      "recovery": "reauthenticate",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 401
+    },
+    "INVALID_VERIFICATION": {
+      "category": "invalid_argument",
+      "domain": "publication",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "publication_verification",
+      "recovery": "correct_input",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 400
+    },
+    "LOGIN_NOT_READY": {
+      "category": "conflict",
+      "domain": "auth",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "authentication",
+      "recovery": "refresh",
+      "retry": {
+        "advised": true,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": true,
+      "status": 409
+    },
+    "METHOD_NOT_ALLOWED": {
+      "category": "invalid_argument",
+      "domain": "request",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "request_validation",
+      "recovery": "correct_input",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 405
+    },
+    "MISDIRECTED_REQUEST": {
+      "category": "forbidden",
+      "domain": "auth",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "origin_validation",
+      "recovery": "correct_input",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 421
+    },
+    "NOT_ACCEPTABLE": {
+      "category": "invalid_argument",
+      "domain": "request",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "request_validation",
+      "recovery": "correct_input",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 406
+    },
+    "NOT_CURRENT": {
+      "category": "conflict",
+      "domain": "catalog",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "catalog_identity",
+      "recovery": "select_current_version",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 409
+    },
+    "NOT_FOUND": {
+      "category": "not_found",
+      "domain": "catalog",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "catalog",
+      "recovery": "refresh",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 404
+    },
+    "NOT_PUBLISHED": {
+      "category": "conflict",
+      "domain": "publication",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "publication",
+      "recovery": "review_and_retry",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 409
+    },
+    "ORIGIN_NOT_ALLOWED": {
+      "category": "forbidden",
+      "domain": "auth",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "origin_validation",
+      "recovery": "correct_input",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 403
+    },
+    "PACKAGE_IDENTITY_DRIFT": {
+      "category": "integrity",
+      "domain": "delivery",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "package_verification",
+      "recovery": "review_and_retry",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 409
+    },
+    "PACKAGE_INTEGRITY_INVALID": {
+      "category": "integrity",
+      "domain": "delivery",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "package_delivery",
+      "recovery": "refresh",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 502
+    },
+    "PACKAGE_NOT_FOUND": {
+      "category": "not_found",
+      "domain": "delivery",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "package_delivery",
+      "recovery": "refresh",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 404
+    },
+    "PACKAGE_REJECTED": {
+      "category": "integrity",
+      "domain": "publication",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "publication_validation",
+      "recovery": "correct_input",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 400
+    },
+    "PACKAGE_UNAVAILABLE": {
+      "category": "unavailable",
+      "domain": "delivery",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "package_delivery",
+      "recovery": "retry_later",
+      "retry": {
+        "advised": true,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": true,
+      "status": 503
+    },
+    "PUBLICATION_CONFLICT": {
+      "category": "conflict",
+      "domain": "publication",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "publication",
+      "recovery": "review_and_retry",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 409
+    },
+    "RATE_LIMITED": {
+      "category": "rate_limited",
+      "domain": "request",
+      "effect": "known_no_effect",
+      "parameters": [
+        "retry_after_seconds"
+      ],
+      "phase": "rate_limit",
+      "recovery": "retry_later",
+      "retry": {
+        "advised": true,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": true,
+      "status": 429
+    },
+    "REDEEM_CODE_ALREADY_USED": {
+      "category": "conflict",
+      "domain": "access",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "redeem_code",
+      "recovery": "request_access",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 409
+    },
+    "REDEEM_CODE_DISABLED": {
+      "category": "conflict",
+      "domain": "access",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "redeem_code",
+      "recovery": "request_access",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 409
+    },
+    "REDEEM_CODE_INVALID": {
+      "category": "not_found",
+      "domain": "access",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "redeem_code",
+      "recovery": "correct_input",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 404
+    },
+    "REDEEM_CODE_UPGRADE_REQUIRED": {
+      "category": "conflict",
+      "domain": "access",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "redeem_code",
+      "recovery": "refresh",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 409
+    },
+    "REDEEM_STRATEGY_NOT_ELIGIBLE": {
+      "category": "conflict",
+      "domain": "access",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "redeem_code",
+      "recovery": "correct_input",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 409
+    },
+    "REDEEM_STRATEGY_REQUIRED": {
+      "category": "conflict",
+      "domain": "access",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "redeem_code",
+      "recovery": "correct_input",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 409
+    },
+    "REDEEM_STRATEGY_UNAVAILABLE": {
+      "category": "unavailable",
+      "domain": "access",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "redeem_code",
+      "recovery": "retry_later",
+      "retry": {
+        "advised": true,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": true,
+      "status": 409
+    },
+    "REFERRAL_CODE_INVALID": {
+      "category": "not_found",
+      "domain": "access",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "referral_code",
+      "recovery": "correct_input",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 404
+    },
+    "REFERRAL_UNAVAILABLE": {
+      "category": "conflict",
+      "domain": "access",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "referral_code",
+      "recovery": "contact_support",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 409
+    },
+    "REQUEST_TOO_LARGE": {
+      "category": "invalid_argument",
+      "domain": "request",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "request_validation",
+      "recovery": "correct_input",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 413
+    },
+    "SALES_AGENT_DISABLED": {
+      "category": "conflict",
+      "domain": "access",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "redeem_code_batch",
+      "recovery": "correct_input",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 409
+    },
+    "SERVICE_UNAVAILABLE": {
+      "category": "unavailable",
+      "domain": "system",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "service",
+      "recovery": "retry_later",
+      "retry": {
+        "advised": true,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": true,
+      "status": 503
+    },
+    "STRATEGY_ACCESS_OPEN": {
+      "category": "conflict",
+      "domain": "access",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "redeem_code_batch",
+      "recovery": "correct_input",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 409
+    },
+    "UNSUPPORTED_MEDIA_TYPE": {
+      "category": "invalid_argument",
+      "domain": "request",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "request_validation",
+      "recovery": "correct_input",
+      "retry": {
+        "advised": false,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": false,
+      "status": 415
+    },
+    "VERSION_RACE": {
+      "category": "conflict",
+      "domain": "publication",
+      "effect": "known_no_effect",
+      "parameters": [],
+      "phase": "publication",
+      "recovery": "refresh",
+      "retry": {
+        "advised": true,
+        "automatic": false,
+        "safe": true
+      },
+      "retryable": true,
+      "status": 409
+    }
+  },
+  "failure_schema": "algorover-failure-v2",
+  "owner": "marketplace-server",
+  "schema": "algorover-failure-catalog-v2"
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "algorover-delivery-config-v1",
+  "environments": {
+    "local": {
+      "kind": "local",
+      "base_url": null,
+      "channel": "local",
+      "marketplace_origin": "http://127.0.0.1:18080",
+      "display_suffix": " (Local)",
+      "live_dashboard_port": 19797,
+      "runtime_root": ".local/algorover-delivery/{product}/.installed-runtime",
+      "state_root": ".local/algorover/local/state",
+      "server_storage_root": ".local/algorover/local/server-storage",
+      "strategy_source": "repository",
+      "strategy_dataset_catalog": ".local/catalog",
+      "strategy_selection": "repository_incremental",
+      "strategy_slugs": null,
+      "supported_runtime_targets": null,
+      "r2": null
+    },
+    "production": {
+      "kind": "remote",
+      "base_url": "https://dl.edgepilotai.io/algorover",
+      "channel": "production",
+      "marketplace_origin": "https://api.algorover.ai",
+      "display_suffix": "",
+      "live_dashboard_port": 9797,
+      "runtime_root": "platform-default",
+      "state_root": "platform-default",
+      "server_storage_root": null,
+      "strategy_source": "remote_marketplace",
+      "strategy_dataset_catalog": null,
+      "strategy_slugs": null,
+      "supported_runtime_targets": ["macos-arm64-cp312", "windows-amd64-cp312", "linux-amd64-glibc235-cp312", "linux-arm64-glibc235-cp312"],
+      "r2": {
+        "remote": "r2file",
+        "bucket": "edge-file",
+        "prefix": "algorover"
+      }
+    }
+  },
+  "products": {
+    "live": {
+      "production_plugin": "algorover",
+      "local_plugin": "algorover-local",
+      "template": "algorover-live",
+      "production_mcp_server": "algorover-live",
+      "local_mcp_server": "algorover-live-local",
+      "local_marketplace": "algorover-local-live",
+      "channel_port": 8765,
+      "repository_prefix": "live"
+    }
+  }
+}

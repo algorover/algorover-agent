@@ -1,0 +1,66 @@
+# Python environments and generated packages
+.venv/
+.venv-runtime-test/
+.venv-tests/
+venv/
+env/
+build/
+dist/
+*.egg-info/
+*.whl
+.venv-tests-3.12/
+
+# Local AlgoRover state — never commit market data, run artifacts, or credentials
+/.local/
+/catalog/
+/logs/
+!vendor/nautilus_trader/nautilus_trader/persistence/catalog/
+!vendor/nautilus_trader/nautilus_trader/persistence/catalog/**
+runs/
+strategies/**/nautilus.log
+algorover*.log
+.algorover/
+.env
+.env.*
+!.env.example
+env.dev
+env.prod
+!env.dev.example
+!env.prod.example
+
+# Python tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.runtime-test/
+
+# Editor and operating-system files
+.DS_Store
+.idea/
+.vscode/
+.cursor/
+
+# Archives and temporary output
+*.zip
+tmp/
+
+# Nautilus fork source under vendor/nautilus_trader/ is committed.
+# Ignore only local compile/packaging artifacts (nested .gitignore also covers these).
+vendor/nautilus_trader/target/
+vendor/nautilus_trader/build/
+vendor/nautilus_trader/dist/
+# Prebuilt wheels are local artifacts covered by *.whl above.
+
+# Frontend development and generated production assets
+/node_modules/
+apps/live-dashboard/node_modules/
+apps/mcp-app/node_modules/
+apps/live-dashboard/*.tsbuildinfo
+python/algorover-live/src/algorover/ui_assets/app/
+
+# Runtime artifacts stay local; the dist/ rule above covers every generated artifact.

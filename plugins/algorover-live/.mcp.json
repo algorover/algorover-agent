@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "algorover-live": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["./resolver.mjs", "live"],
+      "cwd": ".",
+      "enabled": true,
+      "env_vars": ["SSH_AUTH_SOCK"],
+      "env": {"ALGOROVER_ENV": "production"},
+      "startup_timeout_sec": 180,
+      "tool_timeout_sec": 1260
+    }
+  }
+}

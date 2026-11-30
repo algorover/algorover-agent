@@ -1,0 +1,188 @@
+{
+  "_meta": {
+    "algorover/view": {
+      "view_id": "view_00000000000000000000000000000008"
+    }
+  },
+  "content": [
+    {
+      "text": "AlgoRover stop of instance si_abcdefgh (BINANCE demo, keeping its positions) confirmed in the card: resolved. Read trading.instance.get for what happened at the exchange.",
+      "type": "text"
+    }
+  ],
+  "structuredContent": {
+    "access": "owner",
+    "conflict": false,
+    "kind": "monitor",
+    "model_summary": "AlgoRover stop of instance si_abcdefgh (BINANCE demo, keeping its positions) confirmed in the card: resolved. Read trading.instance.get for what happened at the exchange.",
+    "revision": 4,
+    "state": {
+      "baseline": {
+        "metrics": {
+          "max_drawdown_pct": 7.3,
+          "return_pct": 12.5,
+          "sharpe": 1.4
+        },
+        "preset": "default",
+        "run_ref": "20261012-091414-932407"
+      },
+      "baseline_checked": true,
+      "engine": "ready",
+      "events": [
+        {
+          "facts": {
+            "price": 60000,
+            "quantity": 0.01,
+            "side": "BUY"
+          },
+          "seq": 40,
+          "ts": "2026-10-15T00:59:00Z",
+          "type": "fill.recorded"
+        }
+      ],
+      "instance": {
+        "actions": [
+          {
+            "action": "stop",
+            "blocked": false,
+            "danger": false,
+            "operation": "trading.instance.stop",
+            "stop_policy": "keep"
+          },
+          {
+            "action": "stop_flatten",
+            "blocked": false,
+            "danger": true,
+            "operation": "trading.instance.stop",
+            "stop_policy": "flatten"
+          }
+        ],
+        "actual_state": "running",
+        "desired_state": "running",
+        "display_name": "Trend Alpha 1.2.0",
+        "display_names": {},
+        "instruments": [
+          "BTCUSDT-PERP.BINANCE"
+        ],
+        "leverage": 3,
+        "max_total_exposure_fraction": 0.5,
+        "preset": "default",
+        "reason": null,
+        "risk_mode": "normal",
+        "risk_reasons": [],
+        "risk_restrictions": [],
+        "since": "2026-10-15T00:00:00Z",
+        "started_at": "2026-10-15T00:00:00Z",
+        "starting_equity": 1000,
+        "stop_policy": null,
+        "strategy": {
+          "slug": "trend-alpha",
+          "version": "1.2.0"
+        }
+      },
+      "instance_id": "si_abcdefgh",
+      "market": {
+        "node_running": true,
+        "positions": [
+          {
+            "avg_px_open": 60000,
+            "currency": "USDT",
+            "instrument_id": "BTCUSDT-PERP.BINANCE",
+            "mark_price": 61000,
+            "quantity": 0.01,
+            "quantity_unit": null,
+            "side": "long",
+            "unrealized_pnl": 10.0
+          }
+        ],
+        "realized": [
+          {
+            "amount": 3.5,
+            "currency": "USDT"
+          }
+        ],
+        "reconcile_healthy": true,
+        "stale": false,
+        "unrealized": [
+          {
+            "amount": 10.0,
+            "currency": "USDT"
+          }
+        ],
+        "updated_at": "2026-10-15T01:00:00Z"
+      },
+      "mode": "demo",
+      "orders": [
+        {
+          "instrument_id": "BTCUSDT-PERP.BINANCE",
+          "order_type": "limit",
+          "origin": "strategy",
+          "price": 65000,
+          "quantity": 0.01,
+          "quantity_unit": null,
+          "reduce_only": true,
+          "side": "sell",
+          "state": "accepted"
+        }
+      ],
+      "refreshed_at": null,
+      "stop": {
+        "confirmed_here": true,
+        "details": {
+          "complete": true,
+          "instance": {
+            "actual_state": "running",
+            "display_name": "Trend Alpha 1.2.0",
+            "instance_id": "si_abcdefgh",
+            "strategy": {
+              "slug": "trend-alpha",
+              "version": "1.2.0"
+            }
+          },
+          "instrument_id": null,
+          "kind": "trading_stop_review",
+          "mode": "demo",
+          "open_orders": [
+            {
+              "instrument_id": "BTCUSDT-PERP.BINANCE",
+              "order_type": "LIMIT",
+              "price": 65000,
+              "quantity": 0.01,
+              "reduce_only": true,
+              "side": "SELL",
+              "state": "accepted"
+            }
+          ],
+          "operation": "stop",
+          "positions": [
+            {
+              "avg_px_open": 60000,
+              "currency": "USDT",
+              "instrument_id": "BTCUSDT-PERP.BINANCE",
+              "mark_price": 61000,
+              "quantity": 0.01,
+              "side": "LONG",
+              "unrealized_pnl": 10.0
+            }
+          ],
+          "prices_known": true,
+          "read_at": "2026-10-15T01:00:00Z",
+          "stop_policy": "keep",
+          "venue": "BINANCE"
+        },
+        "expires_at": "2027-01-15T08:15:00Z",
+        "outcome": {
+          "failure_code": null,
+          "status": "completed"
+        },
+        "policy": "keep",
+        "result_ref": "rr_00000000000000000000000000000003",
+        "state": "resolved"
+      },
+      "unavailable": null,
+      "venue": "BINANCE"
+    },
+    "status": "active",
+    "view_id": "view_00000000000000000000000000000008"
+  }
+}

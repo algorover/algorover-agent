@@ -1,0 +1,205 @@
+// The activity card of the sidebar (expanded) and of the gift button's popover (icon rail).
+.activity-card {
+	display: flex;
+	flex-direction: column;
+	flex-shrink: 0;
+	justify-content: space-between;
+	gap: 14px;
+	width: 100%;
+	height: 192px;
+	margin-top: auto;
+	padding: 16px 14px 12px;
+	border: 1px solid var(--divider);
+	border-radius: 12px;
+	background: var(--surface);
+	color: var(--text);
+	touch-action: pan-y;
+
+	:is(button, a):focus-visible {
+		outline: 2px solid var(--brand-text);
+		outline-offset: 2px;
+	}
+}
+
+.sidebar > .activity-card {
+	width: calc(100% - 8px);
+	margin-right: 4px;
+	margin-left: 4px;
+}
+
+// The card (or the gift) takes the push to the foot, so the account entry sits right under it.
+.sidebar :is(.activity-card, .activity-gift) + .sidebar-tools {
+	margin-top: 0;
+}
+
+.activity-copy {
+	display: grid;
+	gap: 6px;
+	min-width: 0;
+	font-size: 12px;
+	line-height: 18px;
+
+	strong,
+	> span {
+		display: -webkit-box;
+		overflow: hidden;
+		overflow-wrap: anywhere;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 3;
+		line-clamp: 3;
+	}
+
+	strong {
+		font-size: 14px;
+		font-weight: 600;
+		line-height: 20px;
+	}
+
+	> span {
+		color: var(--text-secondary);
+		cursor: help;
+	}
+}
+
+.activity-footer {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.activity-dots {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	padding-bottom: 10px;
+
+	button {
+		width: 6px;
+		height: 6px;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: var(--control-border);
+		cursor: pointer;
+		transition: width 0.2s ease;
+
+		&[aria-current="true"] {
+			width: 16px;
+			border-radius: 4px;
+			background: var(--brand);
+		}
+	}
+}
+
+.activity-action {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 28px;
+	margin-left: auto;
+	padding: 4px 8px;
+	border-radius: 6px;
+	background: var(--text);
+	color: var(--canvas);
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 18px;
+	white-space: nowrap;
+	text-decoration: none;
+
+	&:hover {
+		opacity: 0.82;
+	}
+}
+
+.activity-gift {
+	display: flex;
+	justify-content: center;
+	margin-top: auto;
+
+	> button {
+		position: relative;
+		display: grid;
+		place-items: center;
+		width: 36px;
+		height: 36px;
+		padding: 0;
+		border: 1px solid var(--divider);
+		border-radius: 8px;
+		background: var(--surface);
+		color: var(--text-secondary);
+		cursor: pointer;
+
+		&:hover,
+		&[aria-expanded="true"] {
+			background: var(--hover);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--brand-text);
+			outline-offset: 2px;
+		}
+	}
+}
+
+.activity-gift-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	transform-origin: center bottom;
+	animation: activity-gift 1.2s ease-in-out infinite;
+
+	svg {
+		width: 20px;
+		height: 20px;
+	}
+}
+
+.activity-popover {
+	position: fixed;
+	z-index: 2100;
+	width: 240px;
+	max-width: calc(100vw - 16px);
+	max-height: calc(100vh - 16px);
+	margin: 0;
+	overflow-y: auto;
+	box-shadow: var(--activity-shadow);
+}
+
+@keyframes activity-gift {
+	0%,
+	25%,
+	100% {
+		transform: translateY(0) rotate(0);
+	}
+
+	45% {
+		transform: translateY(-4px) rotate(-8deg);
+	}
+
+	65% {
+		transform: translateY(0) rotate(5deg);
+	}
+
+	82% {
+		transform: translateY(-2px) rotate(-3deg);
+	}
+
+	94% {
+		transform: translateY(0) rotate(0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.activity-gift-icon {
+		animation: none;
+	}
+
+	.activity-dots button {
+		transition: none;
+	}
+}

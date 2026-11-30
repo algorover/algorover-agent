@@ -1,0 +1,35 @@
+{
+  "_meta": {
+    "algorover/view": {
+      "view_id": "view_00000000000000000000000000000001"
+    }
+  },
+  "content": [
+    {
+      "text": "AlgoRover onboarding view: answering.",
+      "type": "text"
+    }
+  ],
+  "structuredContent": {
+    "access": "owner",
+    "conflict": false,
+    "kind": "onboarding",
+    "model_summary": "",
+    "revision": 3,
+    "state": {
+      "answers": {
+        "holding_period": "multi_day",
+        "pain_point": "loss_streak",
+        "profit_style": "trend"
+      },
+      "dashboard_opened": [],
+      "locale": "zh-CN",
+      "profile": "live",
+      "questionnaire_version": "2.0",
+      "recommendation": null,
+      "step": 3
+    },
+    "status": "answering",
+    "view_id": "view_00000000000000000000000000000001"
+  }
+}

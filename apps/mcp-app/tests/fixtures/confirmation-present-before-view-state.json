@@ -1,0 +1,20 @@
+{
+  "release": "up to 1.3.17 (before ADR 0020): result_ref only in hidden metadata, structuredContent {presented}",
+  "structuredContent": {"presented": true},
+  "_meta": {
+    "openai/outputTemplate": "ui://algorover/runtime-confirmation-v1/4444444444444444444444444444444444444444444444444444444444444444.html",
+    "algorover/confirmation": {
+      "result_ref": "rr_abcdefghijklmnopqrstuvwx",
+      "revision": 0,
+      "binding_id": "binding_abcdefghijklmnopqrstuvwx",
+      "snapshot": {"kind": "attended_confirmation", "title": "Start trading instance", "summary": "Start the prepared deployment pi_abcdefghijklmnopqrst on BINANCE Demo.", "resource_refs": ["pi_abcdefghijklmnopqrst"]},
+      "details": {"kind": "trading_prepared_intent", "prepared": {
+        "prepared_ref": "pi_abcdefghijklmnopqrst", "mode": "demo", "venue": "BINANCE", "expires_at": "2026-10-07T00:10:00Z",
+        "summary": {"display_name": "Netting DCA 1.2.0", "preset": "default", "strategy": "netting-dca", "version": "1.2.0"},
+        "plan": {"instruments": [{"instrument_id": "BTCUSDT-PERP.BINANCE", "bar_types": ["BTCUSDT-PERP.BINANCE-1-HOUR-LAST-EXTERNAL"], "leverage": 3, "leverage_control": "set_and_verify"}],
+                 "max_total_exposure_fraction": 0.5, "starting_capital_policy": "exchange_account_total_at_start_v1",
+                 "notices": [{"code": "position_mode_unverified", "parameters": {"venue": "BINANCE"}}]}
+      }}
+    }
+  }
+}

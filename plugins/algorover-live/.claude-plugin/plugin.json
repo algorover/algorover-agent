@@ -1,0 +1,8 @@
+{
+  "name": "algorover",
+  "version": "0.0.0",
+  "description": "Lightweight router for the local AlgoRover Live Runtime Host.",
+  "author": {"name": "AlgoRover"},
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

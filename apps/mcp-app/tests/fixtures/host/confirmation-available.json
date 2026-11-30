@@ -1,0 +1,23 @@
+{
+  "content": [
+    {
+      "text": "AlgoRover Runtime operation completed.",
+      "type": "text"
+    }
+  ],
+  "structuredContent": {
+    "expires_at": "2027-01-15T08:10:00Z",
+    "outcome": null,
+    "result_ref": "rr_00000000000000000000000000000001",
+    "revision": 0,
+    "snapshot": {
+      "kind": "attended_confirmation",
+      "resource_refs": [
+        "si_abcdefghijklmnopqrst"
+      ],
+      "summary": "Start the prepared deployment pi_abcdefghijklmnopqrst on BINANCE Live (real funds).\nStrategy: Netting DCA 1.2.0, preset default\nInstruments: BTCUSDT-PERP.BINANCE\nBar types: BTCUSDT-PERP.BINANCE-1-HOUR-LAST-EXTERNAL\nLeverage: BTCUSDT-PERP.BINANCE 3x (set and verified at connect)\nMax total exposure: 50%\nStarting capital: exchange_account_total_at_start_v1\nConfirm before: 2027-01-15T08:10:00Z\nNotice: the platform cannot read whether this account is one-way or hedge; a mismatch is rejected by the exchange when an order is sent (BINANCE)",
+      "title": "Start prepared strategy"
+    },
+    "state": "available"
+  }
+}

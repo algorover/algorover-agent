@@ -1,0 +1,83 @@
+{
+  "$id": "https://algorover.ai/contracts/runtime-delivery-v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "channel_url": {
+      "pattern": "^https?://",
+      "type": "string"
+    },
+    "compatibility": {
+      "const": "release"
+    },
+    "environment": {
+      "enum": [
+        "local",
+        "production"
+      ]
+    },
+    "marketplace_origin": {
+      "pattern": "^https?://",
+      "type": "string"
+    },
+    "product": {
+      "const": "live"
+    },
+    "product_version": {
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "runtime_bindings": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "arch": {
+            "enum": [
+              "amd64",
+              "arm64"
+            ]
+          },
+          "os": {
+            "enum": [
+              "linux",
+              "macos",
+              "windows"
+            ]
+          },
+          "release_version": {
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+            "type": "string"
+          },
+          "runtime_id": {
+            "pattern": "^sha256:[0-9a-f]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "os",
+          "arch",
+          "release_version",
+          "runtime_id"
+        ],
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "schema": {
+      "const": "algorover-delivery-v1"
+    }
+  },
+  "required": [
+    "schema",
+    "product",
+    "environment",
+    "channel_url",
+    "marketplace_origin",
+    "product_version",
+    "compatibility",
+    "runtime_bindings"
+  ],
+  "title": "AlgoRover Plugin Delivery V1",
+  "type": "object"
+}

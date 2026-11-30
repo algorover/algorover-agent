@@ -1,0 +1,21 @@
+[
+  { "input": "en-US", "normalized": "en" },
+  { "input": "EN_us", "normalized": "en" },
+  { "input": "ko-KR", "normalized": "ko" },
+  { "input": "zh", "normalized": "zh-CN" },
+  { "input": "zh-Hans-SG", "normalized": "zh-CN" },
+  { "input": "zh-CN", "normalized": "zh-CN" },
+  { "input": "zh-Hant-HK", "normalized": "zh-TW" },
+  { "input": "zh-TW", "normalized": "zh-TW" },
+  { "input": "zh-MO", "normalized": "zh-TW" },
+  { "input": "ja-JP", "normalized": null },
+  { "input": "auto", "normalized": null },
+  { "input": "", "normalized": null },
+  { "input": "en\u0000-US", "normalized": null },
+  { "input": "en-u", "normalized": null },
+  { "input": "en-u-ca-u-nu-latn", "normalized": null },
+  { "input": "zh-Hans-Hant", "normalized": null },
+  { "input": "zh-CN-US", "normalized": null },
+  { "input": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "normalized": null },
+  { "input": null, "normalized": null }
+]

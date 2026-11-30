@@ -1,0 +1,15 @@
+AlgoRover Agent
+Copyright 2026 AlgoRover
+
+This repository contains the source of the AlgoRover Live product: the Runtime Host,
+the Live trading and backtesting services, the Dashboard, the in-chat cards, the
+installer and the assistant plugin.
+
+Two components the product depends on are not part of this repository and are not
+covered by its licence: the AlgoRover backtest core, and a modified build of
+NautilusTrader (LGPL-3.0-or-later, copyright Nautech Systems Pty Ltd). This project is
+not affiliated with, endorsed by, or supported by Nautech Systems Pty Ltd or the
+official NautilusTrader project.
+
+Third-party packages bundled with a released Runtime are listed, with their licence
+texts, under packaging/licenses/.

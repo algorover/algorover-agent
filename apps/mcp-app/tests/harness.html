@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>AlgoRover MCP App harness</title><style>body{margin:0;background:#eef2f7}iframe{display:block;width:min(1120px,calc(100% - 40px));height:760px;margin:20px auto;border:0;border-radius:18px;background:#fff;box-shadow:0 18px 45px #17202a22}</style></head>
+<body>
+  <iframe id="app" src="../dist/search-results.html"></iframe>
+  <script>
+    const frame = document.getElementById("app");
+    const strategies = [
+      ["breakout-regime", "趋势突破与市场状态过滤结合，适合希望顺势参与主流资产行情的用户。", 24.8, 10.2, 1.72, "breakout", "balanced", ["BTC", "ETH"], ["query_concept", "risk_profile"]],
+      ["steady-momentum", "使用较慢的动量信号控制换手，并在波动升高时降低风险敞口。", 17.6, 7.4, 1.49, "momentum", "conservative", ["BTC"], ["query_concept", "asset"]],
+      ["adaptive-trend", "根据市场波动调整趋势周期，追求更积极的上行参与。", 31.3, 16.8, 1.36, "regime", "aggressive", ["BTC", "ETH", "SOL"], ["profit_style", "timeframe"]],
+      ["multi-day-pullback", "在中期趋势中寻找回调入场位置，减少追涨带来的不利成交。", 13.9, 8.5, 1.18, "pullback", "balanced", ["BTC", "ETH"], ["query_concept"]],
+      ["rotation-core", "在主流资产之间进行低频轮动，强调组合分散和回撤控制。", 11.4, 6.9, 1.12, "rotation", "conservative", ["BTC", "ETH"], ["risk_profile"]],
+    ].map(([slug, summary, annualized, drawdown, sharpe, family, risk, assets, reasons], index) => ({
+      slug, version: "1.2.0", content_sha256: String(index + 1).repeat(64), name: slug.split("-").map(part => part[0].toUpperCase() + part.slice(1)).join(" "), summary,
+      content_locale: "zh-CN",
+      metrics: { cumulative_return_pct: annualized * 1.8, annualized_return_pct: annualized, max_drawdown_pct: drawdown, sharpe, capacity_usd: 250000 },
+      compatibility: { assets, quote_assets: ["USDT"], venues: ["binance"], data_types: ["ohlcv"], timeframes: ["4h", "1d"], strategy_family: family, profit_styles: ["trend"], directionality: "long_short", risk_profile: risk, required_leverage: 1.5, shorting_required: true },
+      warnings: index === 2 ? ["Higher historical drawdown than the other top results."] : [],
+    }));
+    addEventListener("message", event => {
+      if (event.source !== frame.contentWindow || !event.data || event.data.jsonrpc !== "2.0") return;
+      const message = event.data;
+      if (message.method === "ui/initialize") {
+        frame.contentWindow.postMessage({ jsonrpc: "2.0", id: message.id, result: { protocolVersion: message.params.protocolVersion, hostInfo: { name: "algorover-test-host", version: "1.0.0" }, hostCapabilities: { serverTools: {}, openLinks: {} }, hostContext: { theme: "light", locale: "zh-CN" } } }, "*");
+      } else if (message.method === "ui/notifications/initialized") {
+        frame.contentWindow.postMessage({ jsonrpc: "2.0", method: "ui/notifications/tool-result", params: { content: [], structuredContent: {
+          schema: "algorover-strategy-search-results-v1", profile: "live", request: { query: "适合 BTC 和 ETH 的稳健趋势策略", locale: "zh-CN", diversity: "none", limit: 10 },
+          result: { contract_version: "2.1", catalog_generation: 18, search_snapshot_id: `snap_${"a".repeat(64)}`, snapshot_at: "2026-09-18T09:00:00Z", candidate_count: 12, has_more: true, next_cursor: "opaque", facets: {}, applied_filters: { asset: ["BTC", "ETH"], risk_profile: ["balanced", "conservative"] }, unsupported_constraints: [], needs_clarification: [], relaxed_filters: [], no_good_match: false, strategies }
+        } } }, "*");
+      } else if (message.method === "tools/call" && message.params?.name === "algorover_dashboard_open") {
+        frame.contentWindow.postMessage({ jsonrpc: "2.0", id: message.id, result: { content: [], structuredContent: { outcomes: [{ operation_id: "dashboard.open", status: "completed", output: { profile: "live", running: true, reused: false, url: `http://127.0.0.1:9797#/_target/v1/strategy/trend-alpha/1.2.3/${"a".repeat(64)}` } }] } } }, "*");
+      } else if (message.method === "ui/open-link") {
+        frame.contentWindow.postMessage({ jsonrpc: "2.0", id: message.id, result: { isError: false } }, "*");
+      }
+    });
+  </script>
+</body>
+</html>

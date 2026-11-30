@@ -1,0 +1,19 @@
+{
+  "schema": "algorover-workspace-layout-v1",
+  "active": {
+    "runtime_host": "apps/algorover-host",
+    "runtime_bootstrap": "apps/algorover-bootstrap",
+    "live_dashboard": "apps/live-dashboard",
+    "algorover_core": "python/algorover-core",
+    "algorover_live": "python/algorover-live",
+    "runtime_contracts": "contracts",
+    "runtime_mcp_app": "apps/mcp-app",
+    "shared_ui_kit": "apps/ui-kit",
+    "lightweight_plugins": ["plugins/algorover-live"],
+    "packaging": "packaging"
+  },
+  "local_state": ".local",
+  "compatibility": {
+    "mcp_app": {"target": "apps/mcp-app", "marketplace_source": "server/mcp-ui"}
+  }
+}

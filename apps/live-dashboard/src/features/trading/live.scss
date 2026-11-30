@@ -1,0 +1,58 @@
+.runtime-metrics {
+	grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr));
+
+	.runtime-pnl {
+		background: transparent;
+
+		b {
+			font-size: 22px;
+			letter-spacing: 0;
+		}
+	}
+
+	b {
+		&.positive {
+			color: var(--positive);
+		}
+
+		&.negative {
+			color: var(--negative);
+		}
+	}
+}
+
+// Per-market rows of a strategy on several markets (MarketBreakdown); wide tables scroll inside the card.
+.runtime-markets {
+	padding: 0 16px 12px;
+	overflow-x: auto;
+}
+
+.runtime-panel {
+	&.stale {
+		border-color: var(--warning-border);
+	}
+
+	// The instance the page was opened on (a deployment): marked briefly, then an ordinary card.
+	&.focused {
+		animation: runtime-panel-focus 2.4s ease-out;
+	}
+}
+
+@keyframes runtime-panel-focus {
+	0%,
+	60% {
+		border-color: var(--border-strong);
+		box-shadow: 0 0 0 2px var(--border-strong);
+	}
+}
+
+// Gains and losses wherever the trading page shows money (P&L spans, table cells).
+.live-page {
+	.positive {
+		color: var(--positive);
+	}
+
+	.negative {
+		color: var(--negative);
+	}
+}

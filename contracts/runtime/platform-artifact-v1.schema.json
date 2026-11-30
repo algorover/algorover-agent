@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://algorover.ai/contracts/runtime-platform-artifact-v1.schema.json",
+  "title": "AlgoRover Product Platform Artifact Receipt V1",
+  "type": "object",
+  "required": ["schema", "product", "version", "target_id", "platform", "runtime_id", "files"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "algorover-platform-artifact-v1"},
+    "product": {"const": "live"},
+    "version": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"},
+    "target_id": {"type": "string", "pattern": "^(macos-(arm64|x86_64)|windows-amd64|linux-amd64-glibc235)-cp(3(1[2-9]|[2-9][0-9]|[1-9][0-9]{2,})|[4-9][0-9]+)$"},
+    "platform": {"enum": ["macos-arm64", "macos-amd64", "windows-amd64", "linux-amd64"]},
+    "runtime_id": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "files": {
+      "type": "object",
+      "required": ["RUNTIME.json", "runtime.zip"],
+      "additionalProperties": false,
+      "properties": {
+        "RUNTIME.json": {"$ref": "#/$defs/file"},
+        "runtime.zip": {"$ref": "#/$defs/file"}
+      }
+    }
+  },
+  "$defs": {
+    "file": {
+      "type": "object",
+      "required": ["size", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "size": {"type": "integer", "minimum": 1},
+        "sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+      }
+    }
+  }
+}

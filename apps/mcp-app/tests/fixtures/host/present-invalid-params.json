@@ -1,0 +1,41 @@
+{
+  "content": [
+    {
+      "text": "Card not shown: some metric names are not in the glossary. Not accepted: max_drawdown. Valid metrics: return_pct, annualized_return_pct, max_drawdown_pct, sharpe, sortino, profit_factor, win_rate, realized_pnl, trades_per_30d, median_holding_minutes, max_consecutive_losses, worst_trade_pct, capacity_usd, match_score, order_fraction, max_total_exposure_fraction, max_equivalent_leverage, leverage, starting_balance, fee_bps. Call algorover_view_present again with corrected params.",
+      "type": "text"
+    }
+  ],
+  "isError": true,
+  "structuredContent": {
+    "error": {
+      "allowed": [
+        "return_pct",
+        "annualized_return_pct",
+        "max_drawdown_pct",
+        "sharpe",
+        "sortino",
+        "profit_factor",
+        "win_rate",
+        "realized_pnl",
+        "trades_per_30d",
+        "median_holding_minutes",
+        "max_consecutive_losses",
+        "worst_trade_pct",
+        "capacity_usd",
+        "match_score",
+        "order_fraction",
+        "max_total_exposure_fraction",
+        "max_equivalent_leverage",
+        "leverage",
+        "starting_balance",
+        "fee_bps"
+      ],
+      "code": "invalid_view",
+      "field": "metrics",
+      "message": "some metric names are not in the glossary",
+      "unknown": [
+        "max_drawdown"
+      ]
+    }
+  }
+}

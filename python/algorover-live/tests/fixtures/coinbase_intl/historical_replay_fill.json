@@ -1,0 +1,22 @@
+{
+  "source": "laguerre_rsi_trend / Coinbase public 1h historical replay / Nautilus 1.231.23",
+  "period": [
+    "2026-10-25T00:00:00+00:00",
+    "2026-11-15T00:00:00+00:00"
+  ],
+  "order_fill": {
+    "client_order_id": "O-20261029-020000-001-000-1",
+    "venue_order_id": "COINBASE_INTL-1-001",
+    "last_trade_id": "T-1936334d08ad0881-395",
+    "instrument_id": "ETH_USDC-PERPETUAL.COINBASE_INTL",
+    "side": "SELL",
+    "type": "MARKET",
+    "quantity": "3.4608",
+    "filled_qty": "3.4608",
+    "avg_px": "2311.6",
+    "ts_init": "2026-10-29 02:00:00+00:00",
+    "ts_last": "2026-10-29 02:00:00+00:00",
+    "liquidity_side": "TAKER",
+    "commission": "2.79999485 USDC"
+  }
+}

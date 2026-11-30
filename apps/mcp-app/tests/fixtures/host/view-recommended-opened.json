@@ -1,0 +1,159 @@
+{
+  "_meta": {
+    "algorover/view": {
+      "view_id": "view_00000000000000000000000000000001"
+    }
+  },
+  "content": [
+    {
+      "text": "AlgoRover 推荐结果（卡片从左到右）：1. 相对更稳 steady-beta@1.2.0；2. 最适合 trend-alpha@1.2.0；3. 相对更进取 fast-gamma@1.2.0。已在 Dashboard 打开：trend-alpha@1.2.0。",
+      "type": "text"
+    }
+  ],
+  "structuredContent": {
+    "access": "owner",
+    "conflict": false,
+    "kind": "onboarding",
+    "model_summary": "AlgoRover 推荐结果（卡片从左到右）：1. 相对更稳 steady-beta@1.2.0；2. 最适合 trend-alpha@1.2.0；3. 相对更进取 fast-gamma@1.2.0。已在 Dashboard 打开：trend-alpha@1.2.0。",
+    "revision": 10,
+    "state": {
+      "answers": {
+        "allocation_band": "25k_100k",
+        "holding_period": "multi_day",
+        "max_drawdown_pct": 15,
+        "pain_point": "loss_streak",
+        "profit_style": "trend",
+        "trading_mode": "long_short_low_leverage",
+        "universe": "majors"
+      },
+      "dashboard_opened": [
+        {
+          "at": "2027-01-15T08:00:00Z",
+          "slug": "trend-alpha",
+          "version": "1.2.0"
+        }
+      ],
+      "locale": "zh-CN",
+      "profile": "live",
+      "questionnaire_version": "2.0",
+      "recommendation": {
+        "cards": [
+          {
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "evidence": {
+              "benchmark_end": "2026-01-01",
+              "benchmark_start": "2025-01-01",
+              "closed_positions": 40,
+              "max_consecutive_losses": 2,
+              "max_drawdown_pct": 7.25,
+              "median_holding_minutes": 60,
+              "return_pct": 12.5,
+              "sharpe": 1.4,
+              "trades_per_30d": 5,
+              "worst_trade_pct": 1
+            },
+            "match_score": 81.5,
+            "matched_reasons": [
+              "HOLDING_PERIOD_MATCHED"
+            ],
+            "name": "Trend Alpha",
+            "risk_level": "balanced",
+            "role": "best_fit",
+            "slug": "trend-alpha",
+            "strategy_profile": {
+              "assets": [
+                "BTC"
+              ],
+              "benchmark_directionality": "long_only",
+              "capacity_as_of": "2026-01-01",
+              "capacity_usd": 100000,
+              "required_leverage": 1
+            },
+            "summary": "A bounded trend strategy.",
+            "tradeoffs": [],
+            "version": "1.2.0",
+            "warnings": []
+          },
+          {
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "evidence": {
+              "benchmark_end": "2026-01-01",
+              "benchmark_start": "2025-01-01",
+              "closed_positions": 40,
+              "max_consecutive_losses": 2,
+              "max_drawdown_pct": 7.25,
+              "median_holding_minutes": 60,
+              "return_pct": 12.5,
+              "sharpe": 1.4,
+              "trades_per_30d": 5,
+              "worst_trade_pct": 1
+            },
+            "match_score": 81.5,
+            "matched_reasons": [
+              "HOLDING_PERIOD_MATCHED"
+            ],
+            "name": "Trend Alpha",
+            "risk_level": "balanced",
+            "role": "safer",
+            "slug": "steady-beta",
+            "strategy_profile": {
+              "assets": [
+                "BTC"
+              ],
+              "benchmark_directionality": "long_only",
+              "capacity_as_of": "2026-01-01",
+              "capacity_usd": 100000,
+              "required_leverage": 1
+            },
+            "summary": "A bounded trend strategy.",
+            "tradeoffs": [],
+            "version": "1.2.0",
+            "warnings": []
+          },
+          {
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "evidence": {
+              "benchmark_end": "2026-01-01",
+              "benchmark_start": "2025-01-01",
+              "closed_positions": 40,
+              "max_consecutive_losses": 2,
+              "max_drawdown_pct": 7.25,
+              "median_holding_minutes": 60,
+              "return_pct": 12.5,
+              "sharpe": 1.4,
+              "trades_per_30d": 5,
+              "worst_trade_pct": 1
+            },
+            "match_score": 81.5,
+            "matched_reasons": [
+              "HOLDING_PERIOD_MATCHED"
+            ],
+            "name": "Trend Alpha",
+            "risk_level": "balanced",
+            "role": "more_aggressive",
+            "slug": "fast-gamma",
+            "strategy_profile": {
+              "assets": [
+                "BTC"
+              ],
+              "benchmark_directionality": "long_only",
+              "capacity_as_of": "2026-01-01",
+              "capacity_usd": 100000,
+              "required_leverage": 1
+            },
+            "summary": "A bounded trend strategy.",
+            "tradeoffs": [],
+            "version": "1.2.0",
+            "warnings": []
+          }
+        ],
+        "fallbacks": [],
+        "recommendation_id": "rec_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "status": "ok"
+      },
+      "step": 7
+    },
+    "status": "recommended",
+    "view_id": "view_00000000000000000000000000000001"
+  }
+}

@@ -1,0 +1,141 @@
+.panel {
+	background: var(--surface);
+	border: 1px solid var(--divider);
+	border-radius: 14px;
+	overflow: hidden;
+}
+.header {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 20px;
+	text-align: left;
+	cursor: pointer;
+}
+.header b {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 18px;
+	flex: 1;
+}
+.header span,
+.forecast span,
+.body small,
+.status {
+	color: var(--text-muted);
+	font-size: 13px;
+}
+.header[aria-expanded="false"] > svg {
+	transform: rotate(-90deg);
+}
+.body {
+	--tint: var(--hover);
+
+	display: grid;
+	grid-template-columns: 1fr 1.2fr 1.1fr;
+	gap: 12px;
+	align-items: center;
+	padding: 16px;
+	border-top: 1px solid var(--divider);
+}
+.body[data-band="low"] {
+	--tint: color-mix(in srgb, var(--positive) 19%, var(--surface));
+}
+.body[data-band="normal"] {
+	--tint: color-mix(in srgb, var(--chart-2) 18%, var(--surface));
+}
+.body[data-band="high"] {
+	--tint: color-mix(in srgb, var(--chart-3) 22%, var(--surface));
+}
+.summary,
+.forecast {
+	display: grid;
+	justify-items: start;
+	gap: 7px;
+	padding-inline: 10px;
+}
+.assets {
+	display: inline-flex;
+	border: 1px solid var(--control-border);
+	border-radius: 8px;
+	overflow: hidden;
+	margin-bottom: 8px;
+}
+.assets button {
+	padding: 4px 16px;
+	cursor: pointer;
+}
+.assets button[aria-pressed="true"] {
+	color: var(--surface);
+	background: var(--text);
+}
+.assets button:focus-visible {
+	outline-offset: -3px;
+}
+.badge {
+	background: var(--tint);
+	border-radius: 6px;
+	padding: 3px 10px;
+}
+.gauge {
+	border-inline: 1px solid var(--divider);
+	text-align: center;
+	color: var(--text);
+}
+.gauge svg {
+	display: block;
+	width: min(94%, 280px);
+	margin: auto;
+}
+.gauge text {
+	fill: currentcolor;
+	font-size: 12px;
+}
+.gauge strong,
+.forecast strong {
+	font-size: 30px;
+	line-height: 1.1;
+	font-variant-numeric: tabular-nums;
+}
+.link {
+	color: var(--brand-text);
+	cursor: pointer;
+}
+.note {
+	grid-column: 1 / -1;
+	padding: 8px 12px;
+	border-radius: 7px;
+	background: var(--tint);
+	font-size: 13px;
+}
+.status {
+	grid-column: span 2;
+}
+
+@container (max-width: 650px) {
+	.body {
+		grid-template-columns: 1fr 1fr;
+	}
+	.forecast {
+		grid-column: 1 / -1;
+		border-top: 1px solid var(--divider);
+		padding-top: 12px;
+	}
+	.gauge {
+		border-right: 0;
+	}
+	.status {
+		grid-column: auto;
+	}
+}
+
+@container (max-width: 400px) {
+	.body {
+		grid-template-columns: 1fr;
+	}
+	.gauge {
+		border: 0;
+	}
+}

@@ -1,0 +1,71 @@
+{
+  "_meta": {
+    "algorover/view": {
+      "kind": "leaderboard",
+      "view_id": "view_00000000000000000000000000000011"
+    }
+  },
+  "content": [
+    {
+      "text": "AlgoRover leaderboard of strategies that need a redeem code by return, page 1 of 2 strategies (Marketplace order, not a recommendation): 1. strategy-0@1.0.0 (redeem code, locked); 2. strategy-1@1.0.0 (redeem code, unlocked).",
+      "type": "text"
+    }
+  ],
+  "structuredContent": {
+    "access": "owner",
+    "conflict": false,
+    "kind": "leaderboard",
+    "model_summary": "",
+    "revision": 0,
+    "state": {
+      "access": "redeem_code",
+      "locale": "zh-CN",
+      "page": 1,
+      "query": "",
+      "refreshed_at": 1800000030.0,
+      "sort": "return",
+      "strategies": [
+        {
+          "access_mode": "redeem_code",
+          "backtest_end": null,
+          "backtest_start": null,
+          "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "entitled": false,
+          "max_drawdown_pct": 5,
+          "name": "Strategy 0",
+          "return_pct": 20,
+          "risk_profile": "balanced",
+          "sharpe": 1.5,
+          "slug": "strategy-0",
+          "summary": "A bounded strategy.",
+          "venues": [
+            "BINANCE"
+          ],
+          "version": "1.0.0"
+        },
+        {
+          "access_mode": "redeem_code",
+          "backtest_end": null,
+          "backtest_start": null,
+          "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "entitled": true,
+          "max_drawdown_pct": 6,
+          "name": "Strategy 1",
+          "return_pct": 19,
+          "risk_profile": "balanced",
+          "sharpe": 1.4,
+          "slug": "strategy-1",
+          "summary": "A bounded strategy.",
+          "venues": [
+            "BINANCE"
+          ],
+          "version": "1.0.0"
+        }
+      ],
+      "total": 2,
+      "unavailable": null
+    },
+    "status": "ready",
+    "view_id": "view_00000000000000000000000000000011"
+  }
+}

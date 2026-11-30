@@ -1,0 +1,50 @@
+{
+  "schema": "algorover-runtime-build-matrix-v1",
+  "python": {"implementation": "cpython", "requires": ">=3.12"},
+  "targets": [
+    {
+      "id": "macos-arm64-cp312",
+      "os": "macos",
+      "arch": "arm64",
+      "archive_format": "zip",
+      "minimum_os_version": "15.0",
+      "capabilities": {"longbridge": true, "nautilus": true, "coinbase_intl_sdk": true}
+    },
+    {
+      "id": "macos-x86_64-cp312",
+      "os": "macos",
+      "arch": "amd64",
+      "archive_format": "zip",
+      "minimum_os_version": "15.0",
+      "capabilities": {"longbridge": true, "nautilus": true, "coinbase_intl_sdk": false}
+    },
+    {
+      "id": "windows-amd64-cp312",
+      "os": "windows",
+      "arch": "amd64",
+      "archive_format": "zip",
+      "minimum_os_version": "10.0",
+      "capabilities": {"longbridge": true, "nautilus": true, "coinbase_intl_sdk": true}
+    },
+    {
+      "id": "linux-arm64-glibc235-cp312",
+      "os": "linux",
+      "arch": "arm64",
+      "archive_format": "zip",
+      "minimum_os_version": "ubuntu-22.04",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.35",
+      "capabilities": {"longbridge": false, "nautilus": true, "coinbase_intl_sdk": true}
+    },
+    {
+      "id": "linux-amd64-glibc235-cp312",
+      "os": "linux",
+      "arch": "amd64",
+      "archive_format": "zip",
+      "minimum_os_version": "ubuntu-22.04",
+      "libc_family": "glibc",
+      "minimum_libc_version": "2.35",
+      "capabilities": {"longbridge": false, "nautilus": true, "coinbase_intl_sdk": true}
+    }
+  ]
+}

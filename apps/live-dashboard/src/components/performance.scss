@@ -1,0 +1,121 @@
+.performance-charts {
+	display: grid;
+	grid-template-rows: auto auto minmax(280px, 43vh) auto minmax(240px, 33vh);
+	min-width: 0;
+	background: var(--surface);
+}
+
+.chart-toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	padding: 8px 16px;
+	border-bottom: 1px solid var(--divider);
+}
+
+.chart-controls {
+	display: flex;
+	align-items: center;
+	gap: 3px;
+	flex: 0 0 auto;
+
+	button {
+		height: 28px;
+		border: 1px solid transparent;
+		border-radius: 6px;
+		padding: 0 7px;
+		background: transparent;
+		color: var(--text-muted);
+		font-size: 12px;
+		line-height: 20px;
+		cursor: pointer;
+
+		&:hover,
+		&.selected {
+			color: var(--text);
+			background: var(--hover);
+			border-color: transparent;
+		}
+	}
+
+	.chart-icon {
+		display: grid;
+		place-items: center;
+		margin-left: 3px;
+		padding: 0;
+		width: 28px;
+		border-color: var(--control-border);
+		background: var(--surface-input);
+
+		&:hover {
+			border-color: var(--border-strong);
+		}
+	}
+}
+
+.chart-help {
+	display: flex;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 8px 16px;
+	color: var(--text-muted);
+	background: transparent;
+	border-bottom: 1px solid var(--divider);
+	font-size: 12px;
+	line-height: 20px;
+
+	span {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+	}
+
+	i {
+		display: inline-block;
+		width: 7px;
+		height: 7px;
+		border-radius: 2px;
+	}
+
+	// Same colors as the chart markers in PerformanceCharts.tsx.
+	.long {
+		background: var(--positive);
+	}
+
+	.short {
+		background: var(--negative);
+	}
+
+	.exit {
+		background: var(--text-secondary);
+		border-radius: 50%;
+	}
+}
+
+.tv-pane {
+	min-width: 0;
+	min-height: 280px;
+	overflow: hidden;
+}
+
+.equity-pane {
+	min-height: 240px;
+}
+
+.equity-label {
+	display: flex;
+	justify-content: space-between;
+	padding: 9px 16px;
+	border-top: 1px solid var(--divider);
+	border-bottom: 1px solid var(--divider);
+	color: var(--text-secondary);
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 20px;
+
+	span:last-child {
+		color: var(--text-muted);
+		font-size: 12px;
+		font-weight: 400;
+	}
+}

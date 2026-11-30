@@ -1,0 +1,44 @@
+{
+  "_meta": {
+    "algorover/view": {
+      "kind": "installed",
+      "view_id": "view_00000000000000000000000000000012"
+    }
+  },
+  "content": [
+    {
+      "text": "AlgoRover installed strategies: trend-alpha@1.2.0.",
+      "type": "text"
+    }
+  ],
+  "structuredContent": {
+    "access": "owner",
+    "conflict": false,
+    "kind": "installed",
+    "model_summary": "",
+    "revision": 0,
+    "state": {
+      "locale": "zh-CN",
+      "refreshed_at": 1800000030.0,
+      "strategies": [
+        {
+          "capacity_usd": null,
+          "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "custom": null,
+          "name": "Trend Alpha",
+          "presets": [
+            "default"
+          ],
+          "risk_profile": "balanced",
+          "slug": "trend-alpha",
+          "source": "marketplace",
+          "summary": "A bounded trend strategy.",
+          "version": "1.2.0"
+        }
+      ],
+      "unavailable": null
+    },
+    "status": "ready",
+    "view_id": "view_00000000000000000000000000000012"
+  }
+}

@@ -1,0 +1,3039 @@
+{
+  "$defs": {
+    "effect_certainty": {
+      "enum": [
+        "known_no_effect",
+        "applied",
+        "unknown"
+      ],
+      "type": "string"
+    },
+    "execution_outcome_status": {
+      "enum": [
+        "completed",
+        "accepted",
+        "input_required",
+        "failed",
+        "unknown",
+        "skipped"
+      ],
+      "type": "string"
+    },
+    "meta_tools": {
+      "algorover_connection_list": {
+        "input": {
+          "additionalProperties": false,
+          "properties": {},
+          "required": [],
+          "type": "object"
+        },
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "connections": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "connection_ref": {
+                    "pattern": "^conn_[A-Za-z0-9_-]{16,128}$",
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "state": {
+                    "enum": [
+                      "ready",
+                      "attention",
+                      "unavailable"
+                    ]
+                  },
+                  "toolkit": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "connection_ref",
+                  "toolkit",
+                  "label",
+                  "state"
+                ],
+                "type": "object"
+              },
+              "maxItems": 128,
+              "type": "array"
+            }
+          },
+          "required": [
+            "connections"
+          ],
+          "type": "object"
+        }
+      },
+      "algorover_result_present": {
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "result_ref": {
+              "pattern": "^rr_[A-Za-z0-9_-]{16,128}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "result_ref"
+          ],
+          "type": "object"
+        },
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "presented": {
+              "type": "boolean"
+            },
+            "result_ref": {
+              "pattern": "^rr_[A-Za-z0-9_-]{16,128}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "presented",
+            "result_ref"
+          ],
+          "type": "object"
+        }
+      },
+      "algorover_result_state": {
+        "input": {
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "read"
+                },
+                "binding": {
+                  "type": "null"
+                },
+                "result_ref": {
+                  "pattern": "^rr_[A-Za-z0-9_-]{16,128}$",
+                  "type": "string"
+                },
+                "revision": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "result_ref",
+                "revision",
+                "action",
+                "binding"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "cancel"
+                },
+                "binding": {
+                  "type": "null"
+                },
+                "result_ref": {
+                  "pattern": "^rr_[A-Za-z0-9_-]{16,128}$",
+                  "type": "string"
+                },
+                "revision": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "result_ref",
+                "revision",
+                "action",
+                "binding"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "claim"
+                },
+                "binding": {
+                  "type": "null"
+                },
+                "result_ref": {
+                  "pattern": "^rr_[A-Za-z0-9_-]{16,128}$",
+                  "type": "string"
+                },
+                "revision": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "result_ref",
+                "revision",
+                "action",
+                "binding"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "ack"
+                },
+                "binding": {
+                  "type": "null"
+                },
+                "result_ref": {
+                  "pattern": "^rr_[A-Za-z0-9_-]{16,128}$",
+                  "type": "string"
+                },
+                "revision": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "result_ref",
+                "revision",
+                "action",
+                "binding"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "submit"
+                },
+                "binding": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "binding_id": {
+                      "maxLength": 256,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "binding_id"
+                  ],
+                  "type": "object"
+                },
+                "result_ref": {
+                  "pattern": "^rr_[A-Za-z0-9_-]{16,128}$",
+                  "type": "string"
+                },
+                "revision": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "result_ref",
+                "revision",
+                "action",
+                "binding"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "const": "edit"
+                },
+                "binding": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "text": {
+                      "maxLength": 2000,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "text"
+                  ],
+                  "type": "object"
+                },
+                "result_ref": {
+                  "pattern": "^rr_[A-Za-z0-9_-]{16,128}$",
+                  "type": "string"
+                },
+                "revision": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "result_ref",
+                "revision",
+                "action",
+                "binding"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "expires_at": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "outcome": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "failure_code": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "pattern": "^[a-z0-9_]{1,64}$",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "status": {
+                      "enum": [
+                        "completed",
+                        "accepted",
+                        "failed",
+                        "unknown"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "failure_code"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "result_ref": {
+              "pattern": "^rr_[A-Za-z0-9_-]{16,128}$",
+              "type": "string"
+            },
+            "revision": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "snapshot": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "type": "string"
+                    },
+                    "resource_refs": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 16,
+                      "type": "array"
+                    },
+                    "summary": {
+                      "maxLength": 2048,
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 128,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "title",
+                    "summary",
+                    "resource_refs"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "state": {
+              "enum": [
+                "available",
+                "submitted",
+                "resolved",
+                "failed",
+                "unknown",
+                "cancelled",
+                "expired"
+              ]
+            }
+          },
+          "required": [
+            "result_ref",
+            "revision",
+            "state",
+            "snapshot",
+            "outcome",
+            "expires_at"
+          ],
+          "type": "object"
+        }
+      },
+      "algorover_tool_execute": {
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "calls": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "arguments": {
+                    "type": "object"
+                  },
+                  "authority": {
+                    "const": "direct"
+                  },
+                  "call_id": {
+                    "maxLength": 128,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "operation_id": {
+                    "maxLength": 128,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "schema_revision": {
+                    "pattern": "^sha256:[0-9a-f]{64}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "call_id",
+                  "operation_id",
+                  "schema_revision",
+                  "authority",
+                  "arguments"
+                ],
+                "type": "object"
+              },
+              "maxItems": 8,
+              "minItems": 1,
+              "type": "array"
+            },
+            "presentation": {
+              "enum": [
+                "never",
+                "if_required",
+                "requested"
+              ]
+            }
+          },
+          "required": [
+            "calls",
+            "presentation"
+          ],
+          "type": "object"
+        },
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "outcomes": {
+              "items": {
+                "oneOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "call_id": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "effect": {
+                        "enum": [
+                          "known_no_effect",
+                          "applied"
+                        ]
+                      },
+                      "failure": {
+                        "type": "null"
+                      },
+                      "job_ref": {
+                        "type": "null"
+                      },
+                      "operation_id": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "output": {},
+                      "retry_safe": {
+                        "type": "boolean"
+                      },
+                      "status": {
+                        "const": "completed"
+                      }
+                    },
+                    "required": [
+                      "call_id",
+                      "operation_id",
+                      "status",
+                      "effect",
+                      "retry_safe",
+                      "output",
+                      "job_ref",
+                      "failure"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "call_id": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "effect": {
+                        "const": "known_no_effect"
+                      },
+                      "failure": {
+                        "type": "null"
+                      },
+                      "job_ref": {
+                        "pattern": "^job_[A-Za-z0-9_-]{16,128}$",
+                        "type": "string"
+                      },
+                      "operation_id": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "output": {
+                        "type": "null"
+                      },
+                      "retry_safe": {
+                        "type": "boolean"
+                      },
+                      "status": {
+                        "const": "accepted"
+                      }
+                    },
+                    "required": [
+                      "call_id",
+                      "operation_id",
+                      "status",
+                      "effect",
+                      "retry_safe",
+                      "output",
+                      "job_ref",
+                      "failure"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "call_id": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "effect": {
+                        "const": "known_no_effect"
+                      },
+                      "failure": {
+                        "type": "null"
+                      },
+                      "job_ref": {
+                        "type": "null"
+                      },
+                      "operation_id": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "output": {
+                        "type": "null"
+                      },
+                      "retry_safe": {
+                        "type": "boolean"
+                      },
+                      "status": {
+                        "const": "input_required"
+                      }
+                    },
+                    "required": [
+                      "call_id",
+                      "operation_id",
+                      "status",
+                      "effect",
+                      "retry_safe",
+                      "output",
+                      "job_ref",
+                      "failure"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "call_id": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "effect": {
+                        "const": "known_no_effect"
+                      },
+                      "failure": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "code": {
+                            "pattern": "^[a-z0-9_]{1,64}$",
+                            "type": "string"
+                          },
+                          "effect": {
+                            "const": "known_no_effect"
+                          },
+                          "recovery": {
+                            "oneOf": [
+                              {
+                                "type": "null"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "correct_input"
+                                  }
+                                },
+                                "required": [
+                                  "kind"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "confirm_exact_intent"
+                                  }
+                                },
+                                "required": [
+                                  "kind"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "reconnect"
+                                  }
+                                },
+                                "required": [
+                                  "kind"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "read_status"
+                                  },
+                                  "reference_field": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "reference_field"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "retry_later"
+                                  },
+                                  "max_attempts": {
+                                    "minimum": 1,
+                                    "type": "integer"
+                                  },
+                                  "minimum_delay_seconds": {
+                                    "minimum": 0,
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "minimum_delay_seconds",
+                                  "max_attempts"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "audit_id": {
+                                    "type": "string"
+                                  },
+                                  "kind": {
+                                    "const": "contact_support"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "audit_id"
+                                ],
+                                "type": "object"
+                              }
+                            ]
+                          },
+                          "retry_safe": {
+                            "const": true
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "effect",
+                          "retry_safe",
+                          "recovery"
+                        ],
+                        "type": "object"
+                      },
+                      "job_ref": {
+                        "type": "null"
+                      },
+                      "operation_id": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "output": {
+                        "type": "null"
+                      },
+                      "retry_safe": {
+                        "const": true
+                      },
+                      "status": {
+                        "const": "failed"
+                      }
+                    },
+                    "required": [
+                      "call_id",
+                      "operation_id",
+                      "status",
+                      "effect",
+                      "retry_safe",
+                      "output",
+                      "job_ref",
+                      "failure"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "call_id": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "effect": {
+                        "const": "known_no_effect"
+                      },
+                      "failure": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "code": {
+                            "pattern": "^[a-z0-9_]{1,64}$",
+                            "type": "string"
+                          },
+                          "effect": {
+                            "const": "known_no_effect"
+                          },
+                          "recovery": {
+                            "oneOf": [
+                              {
+                                "type": "null"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "correct_input"
+                                  }
+                                },
+                                "required": [
+                                  "kind"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "confirm_exact_intent"
+                                  }
+                                },
+                                "required": [
+                                  "kind"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "reconnect"
+                                  }
+                                },
+                                "required": [
+                                  "kind"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "read_status"
+                                  },
+                                  "reference_field": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "reference_field"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "retry_later"
+                                  },
+                                  "max_attempts": {
+                                    "minimum": 1,
+                                    "type": "integer"
+                                  },
+                                  "minimum_delay_seconds": {
+                                    "minimum": 0,
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "minimum_delay_seconds",
+                                  "max_attempts"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "audit_id": {
+                                    "type": "string"
+                                  },
+                                  "kind": {
+                                    "const": "contact_support"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "audit_id"
+                                ],
+                                "type": "object"
+                              }
+                            ]
+                          },
+                          "retry_safe": {
+                            "const": false
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "effect",
+                          "retry_safe",
+                          "recovery"
+                        ],
+                        "type": "object"
+                      },
+                      "job_ref": {
+                        "type": "null"
+                      },
+                      "operation_id": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "output": {
+                        "type": "null"
+                      },
+                      "retry_safe": {
+                        "const": false
+                      },
+                      "status": {
+                        "const": "failed"
+                      }
+                    },
+                    "required": [
+                      "call_id",
+                      "operation_id",
+                      "status",
+                      "effect",
+                      "retry_safe",
+                      "output",
+                      "job_ref",
+                      "failure"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "call_id": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "effect": {
+                        "const": "applied"
+                      },
+                      "failure": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "code": {
+                            "pattern": "^[a-z0-9_]{1,64}$",
+                            "type": "string"
+                          },
+                          "effect": {
+                            "const": "applied"
+                          },
+                          "recovery": {
+                            "oneOf": [
+                              {
+                                "type": "null"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "correct_input"
+                                  }
+                                },
+                                "required": [
+                                  "kind"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "confirm_exact_intent"
+                                  }
+                                },
+                                "required": [
+                                  "kind"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "reconnect"
+                                  }
+                                },
+                                "required": [
+                                  "kind"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "read_status"
+                                  },
+                                  "reference_field": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "reference_field"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "retry_later"
+                                  },
+                                  "max_attempts": {
+                                    "minimum": 1,
+                                    "type": "integer"
+                                  },
+                                  "minimum_delay_seconds": {
+                                    "minimum": 0,
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "minimum_delay_seconds",
+                                  "max_attempts"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "audit_id": {
+                                    "type": "string"
+                                  },
+                                  "kind": {
+                                    "const": "contact_support"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "audit_id"
+                                ],
+                                "type": "object"
+                              }
+                            ]
+                          },
+                          "retry_safe": {
+                            "const": false
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "effect",
+                          "retry_safe",
+                          "recovery"
+                        ],
+                        "type": "object"
+                      },
+                      "job_ref": {
+                        "type": "null"
+                      },
+                      "operation_id": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "output": {
+                        "type": "null"
+                      },
+                      "retry_safe": {
+                        "const": false
+                      },
+                      "status": {
+                        "const": "failed"
+                      }
+                    },
+                    "required": [
+                      "call_id",
+                      "operation_id",
+                      "status",
+                      "effect",
+                      "retry_safe",
+                      "output",
+                      "job_ref",
+                      "failure"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "call_id": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "effect": {
+                        "const": "unknown"
+                      },
+                      "failure": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "code": {
+                            "pattern": "^[a-z0-9_]{1,64}$",
+                            "type": "string"
+                          },
+                          "effect": {
+                            "const": "unknown"
+                          },
+                          "recovery": {
+                            "oneOf": [
+                              {
+                                "type": "null"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "correct_input"
+                                  }
+                                },
+                                "required": [
+                                  "kind"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "confirm_exact_intent"
+                                  }
+                                },
+                                "required": [
+                                  "kind"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "reconnect"
+                                  }
+                                },
+                                "required": [
+                                  "kind"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "read_status"
+                                  },
+                                  "reference_field": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "reference_field"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "retry_later"
+                                  },
+                                  "max_attempts": {
+                                    "minimum": 1,
+                                    "type": "integer"
+                                  },
+                                  "minimum_delay_seconds": {
+                                    "minimum": 0,
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "minimum_delay_seconds",
+                                  "max_attempts"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "audit_id": {
+                                    "type": "string"
+                                  },
+                                  "kind": {
+                                    "const": "contact_support"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "audit_id"
+                                ],
+                                "type": "object"
+                              }
+                            ]
+                          },
+                          "retry_safe": {
+                            "const": false
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "effect",
+                          "retry_safe",
+                          "recovery"
+                        ],
+                        "type": "object"
+                      },
+                      "job_ref": {
+                        "type": "null"
+                      },
+                      "operation_id": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "output": {
+                        "type": "null"
+                      },
+                      "retry_safe": {
+                        "const": false
+                      },
+                      "status": {
+                        "const": "unknown"
+                      }
+                    },
+                    "required": [
+                      "call_id",
+                      "operation_id",
+                      "status",
+                      "effect",
+                      "retry_safe",
+                      "output",
+                      "job_ref",
+                      "failure"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "call_id": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "effect": {
+                        "const": "known_no_effect"
+                      },
+                      "failure": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "code": {
+                            "pattern": "^[a-z0-9_]{1,64}$",
+                            "type": "string"
+                          },
+                          "effect": {
+                            "const": "known_no_effect"
+                          },
+                          "recovery": {
+                            "oneOf": [
+                              {
+                                "type": "null"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "correct_input"
+                                  }
+                                },
+                                "required": [
+                                  "kind"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "confirm_exact_intent"
+                                  }
+                                },
+                                "required": [
+                                  "kind"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "reconnect"
+                                  }
+                                },
+                                "required": [
+                                  "kind"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "read_status"
+                                  },
+                                  "reference_field": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "reference_field"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "retry_later"
+                                  },
+                                  "max_attempts": {
+                                    "minimum": 1,
+                                    "type": "integer"
+                                  },
+                                  "minimum_delay_seconds": {
+                                    "minimum": 0,
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "minimum_delay_seconds",
+                                  "max_attempts"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "audit_id": {
+                                    "type": "string"
+                                  },
+                                  "kind": {
+                                    "const": "contact_support"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "audit_id"
+                                ],
+                                "type": "object"
+                              }
+                            ]
+                          },
+                          "retry_safe": {
+                            "const": true
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "effect",
+                          "retry_safe",
+                          "recovery"
+                        ],
+                        "type": "object"
+                      },
+                      "job_ref": {
+                        "type": "null"
+                      },
+                      "operation_id": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "output": {
+                        "type": "null"
+                      },
+                      "retry_safe": {
+                        "const": true
+                      },
+                      "status": {
+                        "const": "skipped"
+                      }
+                    },
+                    "required": [
+                      "call_id",
+                      "operation_id",
+                      "status",
+                      "effect",
+                      "retry_safe",
+                      "output",
+                      "job_ref",
+                      "failure"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "call_id": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "effect": {
+                        "const": "known_no_effect"
+                      },
+                      "failure": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "code": {
+                            "pattern": "^[a-z0-9_]{1,64}$",
+                            "type": "string"
+                          },
+                          "effect": {
+                            "const": "known_no_effect"
+                          },
+                          "recovery": {
+                            "oneOf": [
+                              {
+                                "type": "null"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "correct_input"
+                                  }
+                                },
+                                "required": [
+                                  "kind"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "confirm_exact_intent"
+                                  }
+                                },
+                                "required": [
+                                  "kind"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "reconnect"
+                                  }
+                                },
+                                "required": [
+                                  "kind"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "read_status"
+                                  },
+                                  "reference_field": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "reference_field"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "kind": {
+                                    "const": "retry_later"
+                                  },
+                                  "max_attempts": {
+                                    "minimum": 1,
+                                    "type": "integer"
+                                  },
+                                  "minimum_delay_seconds": {
+                                    "minimum": 0,
+                                    "type": "integer"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "minimum_delay_seconds",
+                                  "max_attempts"
+                                ],
+                                "type": "object"
+                              },
+                              {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "audit_id": {
+                                    "type": "string"
+                                  },
+                                  "kind": {
+                                    "const": "contact_support"
+                                  }
+                                },
+                                "required": [
+                                  "kind",
+                                  "audit_id"
+                                ],
+                                "type": "object"
+                              }
+                            ]
+                          },
+                          "retry_safe": {
+                            "const": false
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "effect",
+                          "retry_safe",
+                          "recovery"
+                        ],
+                        "type": "object"
+                      },
+                      "job_ref": {
+                        "type": "null"
+                      },
+                      "operation_id": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "output": {
+                        "type": "null"
+                      },
+                      "retry_safe": {
+                        "const": false
+                      },
+                      "status": {
+                        "const": "skipped"
+                      }
+                    },
+                    "required": [
+                      "call_id",
+                      "operation_id",
+                      "status",
+                      "effect",
+                      "retry_safe",
+                      "output",
+                      "job_ref",
+                      "failure"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "maxItems": 8,
+              "minItems": 1,
+              "type": "array"
+            },
+            "result_ref": {
+              "pattern": "^rr_[A-Za-z0-9_-]{16,128}$",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "outcomes",
+            "result_ref"
+          ],
+          "type": "object"
+        }
+      },
+      "algorover_tool_get": {
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "include_output_schema": {
+              "type": "boolean"
+            },
+            "operation_ids": {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 8,
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "operation_ids"
+          ],
+          "type": "object"
+        },
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "operations": {
+              "items": {
+                "oneOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "approval": {
+                        "enum": [
+                          "none",
+                          "owner_guarded",
+                          "attended"
+                        ],
+                        "type": "string"
+                      },
+                      "binding": {
+                        "pattern": "^[a-z0-9_-]+(?:\\.[a-z0-9_-]+)*$",
+                        "type": "string"
+                      },
+                      "capability_requirements": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array",
+                        "uniqueItems": true
+                      },
+                      "effect": {
+                        "enum": [
+                          "none",
+                          "read_local",
+                          "read_remote",
+                          "write_local",
+                          "external_demo",
+                          "external_live",
+                          "lifecycle"
+                        ],
+                        "type": "string"
+                      },
+                      "failure_codes": {
+                        "items": {
+                          "pattern": "^[a-z0-9_]{1,64}$",
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array",
+                        "uniqueItems": true
+                      },
+                      "id": {
+                        "pattern": "^[a-z0-9_-]+(?:\\.[a-z0-9_-]+)*$",
+                        "type": "string"
+                      },
+                      "input_schema": {
+                        "type": "object"
+                      },
+                      "job_mode": {
+                        "enum": [
+                          "inline",
+                          "async",
+                          "persistent"
+                        ],
+                        "type": "string"
+                      },
+                      "model_visible": {
+                        "type": "boolean"
+                      },
+                      "output_schema": {
+                        "type": "object"
+                      },
+                      "profiles": {
+                        "items": {
+                          "enum": [
+                            "live"
+                          ],
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array",
+                        "uniqueItems": true
+                      },
+                      "safety": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "confirmation": {
+                            "enum": [
+                              "none",
+                              "owner_policy",
+                              "exact_prepared_intent"
+                            ],
+                            "type": "string"
+                          },
+                          "idempotency": {
+                            "enum": [
+                              "none",
+                              "optional",
+                              "required"
+                            ],
+                            "type": "string"
+                          },
+                          "readback": {
+                            "enum": [
+                              "none",
+                              "when_supported",
+                              "required"
+                            ],
+                            "type": "string"
+                          },
+                          "unknown_effect": {
+                            "enum": [
+                              "not_applicable",
+                              "stop_and_reconcile"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "confirmation",
+                          "idempotency",
+                          "readback",
+                          "unknown_effect"
+                        ],
+                        "type": "object"
+                      },
+                      "schema_revision": {
+                        "pattern": "^sha256:[0-9a-f]{64}$",
+                        "type": "string"
+                      },
+                      "secret": {
+                        "enum": [
+                          "none",
+                          "sensitive_input",
+                          "model_forbidden"
+                        ],
+                        "type": "string"
+                      },
+                      "summary": {
+                        "maxLength": 512,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "title": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "toolkit": {
+                        "pattern": "^[a-z0-9_-]+(?:\\.[a-z0-9_-]+)*$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "toolkit",
+                      "title",
+                      "summary",
+                      "schema_revision",
+                      "profiles",
+                      "effect",
+                      "approval",
+                      "secret",
+                      "job_mode",
+                      "capability_requirements",
+                      "input_schema",
+                      "output_schema",
+                      "model_visible",
+                      "binding",
+                      "failure_codes",
+                      "safety"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "approval": {
+                        "enum": [
+                          "none",
+                          "owner_guarded",
+                          "attended"
+                        ],
+                        "type": "string"
+                      },
+                      "binding": {
+                        "pattern": "^[a-z0-9_-]+(?:\\.[a-z0-9_-]+)*$",
+                        "type": "string"
+                      },
+                      "capability_requirements": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "type": "array",
+                        "uniqueItems": true
+                      },
+                      "effect": {
+                        "enum": [
+                          "none",
+                          "read_local",
+                          "read_remote",
+                          "write_local",
+                          "external_demo",
+                          "external_live",
+                          "lifecycle"
+                        ],
+                        "type": "string"
+                      },
+                      "failure_codes": {
+                        "items": {
+                          "pattern": "^[a-z0-9_]{1,64}$",
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array",
+                        "uniqueItems": true
+                      },
+                      "id": {
+                        "pattern": "^[a-z0-9_-]+(?:\\.[a-z0-9_-]+)*$",
+                        "type": "string"
+                      },
+                      "input_schema": {
+                        "type": "object"
+                      },
+                      "job_mode": {
+                        "enum": [
+                          "inline",
+                          "async",
+                          "persistent"
+                        ],
+                        "type": "string"
+                      },
+                      "model_visible": {
+                        "type": "boolean"
+                      },
+                      "profiles": {
+                        "items": {
+                          "enum": [
+                            "live"
+                          ],
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "type": "array",
+                        "uniqueItems": true
+                      },
+                      "safety": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "confirmation": {
+                            "enum": [
+                              "none",
+                              "owner_policy",
+                              "exact_prepared_intent"
+                            ],
+                            "type": "string"
+                          },
+                          "idempotency": {
+                            "enum": [
+                              "none",
+                              "optional",
+                              "required"
+                            ],
+                            "type": "string"
+                          },
+                          "readback": {
+                            "enum": [
+                              "none",
+                              "when_supported",
+                              "required"
+                            ],
+                            "type": "string"
+                          },
+                          "unknown_effect": {
+                            "enum": [
+                              "not_applicable",
+                              "stop_and_reconcile"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "confirmation",
+                          "idempotency",
+                          "readback",
+                          "unknown_effect"
+                        ],
+                        "type": "object"
+                      },
+                      "schema_revision": {
+                        "pattern": "^sha256:[0-9a-f]{64}$",
+                        "type": "string"
+                      },
+                      "secret": {
+                        "enum": [
+                          "none",
+                          "sensitive_input",
+                          "model_forbidden"
+                        ],
+                        "type": "string"
+                      },
+                      "summary": {
+                        "maxLength": 512,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "title": {
+                        "maxLength": 128,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "toolkit": {
+                        "pattern": "^[a-z0-9_-]+(?:\\.[a-z0-9_-]+)*$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "toolkit",
+                      "title",
+                      "summary",
+                      "schema_revision",
+                      "profiles",
+                      "effect",
+                      "approval",
+                      "secret",
+                      "job_mode",
+                      "capability_requirements",
+                      "input_schema",
+                      "model_visible",
+                      "binding",
+                      "failure_codes",
+                      "safety"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "maxItems": 8,
+              "minItems": 1,
+              "type": "array"
+            }
+          },
+          "required": [
+            "operations"
+          ],
+          "type": "object"
+        }
+      },
+      "algorover_tool_search": {
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "effects": {
+              "items": {
+                "enum": [
+                  "none",
+                  "read_local",
+                  "read_remote",
+                  "write_local",
+                  "external_demo",
+                  "external_live",
+                  "lifecycle"
+                ]
+              },
+              "maxItems": 7,
+              "type": "array",
+              "uniqueItems": true
+            },
+            "limit": {
+              "maximum": 8,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "query": {
+              "maxLength": 256,
+              "minLength": 1,
+              "type": "string"
+            },
+            "toolkits": {
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 7,
+              "type": "array",
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "type": "object"
+        },
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "operations": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "effect": {
+                    "enum": [
+                      "none",
+                      "read_local",
+                      "read_remote",
+                      "write_local",
+                      "external_demo",
+                      "external_live",
+                      "lifecycle"
+                    ]
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "job_mode": {
+                    "enum": [
+                      "inline",
+                      "async",
+                      "persistent"
+                    ]
+                  },
+                  "summary": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "toolkit": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "toolkit",
+                  "title",
+                  "summary",
+                  "effect",
+                  "job_mode"
+                ],
+                "type": "object"
+              },
+              "maxItems": 8,
+              "type": "array"
+            },
+            "workflow_hints": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "operation_ids": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 8,
+                    "minItems": 1,
+                    "type": "array",
+                    "uniqueItems": true
+                  },
+                  "pitfalls": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 8,
+                    "type": "array"
+                  },
+                  "steps": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 8,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "title": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "operation_ids",
+                  "steps",
+                  "pitfalls"
+                ],
+                "type": "object"
+              },
+              "maxItems": 3,
+              "type": "array"
+            }
+          },
+          "required": [
+            "operations",
+            "workflow_hints"
+          ],
+          "type": "object"
+        }
+      },
+      "algorover_view_act": {
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "action": {
+              "enum": [
+                "answer",
+                "back",
+                "review",
+                "restart",
+                "recommend",
+                "dashboard_opened",
+                "fork",
+                "refresh",
+                "cancel",
+                "save",
+                "backtest",
+                "stop_request",
+                "stop_confirm",
+                "stop_cancel",
+                "select",
+                "page"
+              ]
+            },
+            "action_id": {
+              "pattern": "^[A-Za-z0-9_-]{8,64}$",
+              "type": "string"
+            },
+            "expected_revision": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "kind": {
+              "enum": [
+                "onboarding",
+                "backtest",
+                "configuration",
+                "monitor",
+                "incident",
+                "task",
+                "leaderboard",
+                "installed",
+                "glossary"
+              ]
+            },
+            "payload": {
+              "type": "object"
+            },
+            "view_id": {
+              "pattern": "^view_[0-9a-f]{32}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "view_id",
+            "kind",
+            "expected_revision",
+            "action_id",
+            "action",
+            "payload"
+          ],
+          "type": "object"
+        },
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "access": {
+              "enum": [
+                "owner",
+                "read_only"
+              ]
+            },
+            "conflict": {
+              "type": "boolean"
+            },
+            "kind": {
+              "enum": [
+                "onboarding",
+                "backtest",
+                "configuration",
+                "monitor",
+                "incident",
+                "task",
+                "leaderboard",
+                "installed",
+                "glossary"
+              ]
+            },
+            "model_summary": {
+              "maxLength": 2048,
+              "type": "string"
+            },
+            "revision": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "state": {
+              "type": "object"
+            },
+            "status": {
+              "enum": [
+                "answering",
+                "review",
+                "recommending",
+                "recommended",
+                "failed",
+                "ready",
+                "working",
+                "unavailable",
+                "stale",
+                "queued",
+                "running",
+                "cancelling",
+                "completed",
+                "cancelled",
+                "unknown",
+                "active",
+                "stopping",
+                "stopped",
+                "attention"
+              ]
+            },
+            "view_id": {
+              "pattern": "^view_[0-9a-f]{32}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "view_id",
+            "kind",
+            "revision",
+            "status",
+            "access",
+            "conflict",
+            "state",
+            "model_summary"
+          ],
+          "type": "object"
+        }
+      },
+      "algorover_view_get": {
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "onboarding",
+                "backtest",
+                "configuration",
+                "monitor",
+                "incident",
+                "task",
+                "leaderboard",
+                "installed",
+                "glossary"
+              ]
+            },
+            "view_id": {
+              "pattern": "^view_[0-9a-f]{32}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "view_id",
+            "kind"
+          ],
+          "type": "object"
+        },
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "access": {
+              "enum": [
+                "owner",
+                "read_only"
+              ]
+            },
+            "conflict": {
+              "type": "boolean"
+            },
+            "kind": {
+              "enum": [
+                "onboarding",
+                "backtest",
+                "configuration",
+                "monitor",
+                "incident",
+                "task",
+                "leaderboard",
+                "installed",
+                "glossary"
+              ]
+            },
+            "model_summary": {
+              "maxLength": 2048,
+              "type": "string"
+            },
+            "revision": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "state": {
+              "type": "object"
+            },
+            "status": {
+              "enum": [
+                "answering",
+                "review",
+                "recommending",
+                "recommended",
+                "failed",
+                "ready",
+                "working",
+                "unavailable",
+                "stale",
+                "queued",
+                "running",
+                "cancelling",
+                "completed",
+                "cancelled",
+                "unknown",
+                "active",
+                "stopping",
+                "stopped",
+                "attention"
+              ]
+            },
+            "view_id": {
+              "pattern": "^view_[0-9a-f]{32}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "view_id",
+            "kind",
+            "revision",
+            "status",
+            "access",
+            "conflict",
+            "state",
+            "model_summary"
+          ],
+          "type": "object"
+        }
+      },
+      "algorover_view_open": {
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "onboarding",
+                "backtest",
+                "configuration",
+                "monitor",
+                "incident",
+                "task",
+                "leaderboard",
+                "installed",
+                "glossary"
+              ]
+            },
+            "params": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "kind",
+            "params"
+          ],
+          "type": "object"
+        },
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "access": {
+              "enum": [
+                "owner",
+                "read_only"
+              ]
+            },
+            "conflict": {
+              "type": "boolean"
+            },
+            "kind": {
+              "enum": [
+                "onboarding",
+                "backtest",
+                "configuration",
+                "monitor",
+                "incident",
+                "task",
+                "leaderboard",
+                "installed",
+                "glossary"
+              ]
+            },
+            "model_summary": {
+              "maxLength": 2048,
+              "type": "string"
+            },
+            "revision": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "state": {
+              "type": "object"
+            },
+            "status": {
+              "enum": [
+                "answering",
+                "review",
+                "recommending",
+                "recommended",
+                "failed",
+                "ready",
+                "working",
+                "unavailable",
+                "stale",
+                "queued",
+                "running",
+                "cancelling",
+                "completed",
+                "cancelled",
+                "unknown",
+                "active",
+                "stopping",
+                "stopped",
+                "attention"
+              ]
+            },
+            "view_id": {
+              "pattern": "^view_[0-9a-f]{32}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "view_id",
+            "kind",
+            "revision",
+            "status",
+            "access",
+            "conflict",
+            "state",
+            "model_summary"
+          ],
+          "type": "object"
+        }
+      },
+      "algorover_view_present": {
+        "input": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "backtest",
+                "configuration",
+                "monitor",
+                "incident",
+                "task",
+                "leaderboard",
+                "installed",
+                "glossary"
+              ]
+            },
+            "params": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "kind",
+            "params"
+          ],
+          "type": "object"
+        },
+        "output": {
+          "additionalProperties": false,
+          "properties": {
+            "access": {
+              "enum": [
+                "owner",
+                "read_only"
+              ]
+            },
+            "conflict": {
+              "type": "boolean"
+            },
+            "kind": {
+              "enum": [
+                "onboarding",
+                "backtest",
+                "configuration",
+                "monitor",
+                "incident",
+                "task",
+                "leaderboard",
+                "installed",
+                "glossary"
+              ]
+            },
+            "model_summary": {
+              "maxLength": 2048,
+              "type": "string"
+            },
+            "revision": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "state": {
+              "type": "object"
+            },
+            "status": {
+              "enum": [
+                "answering",
+                "review",
+                "recommending",
+                "recommended",
+                "failed",
+                "ready",
+                "working",
+                "unavailable",
+                "stale",
+                "queued",
+                "running",
+                "cancelling",
+                "completed",
+                "cancelled",
+                "unknown",
+                "active",
+                "stopping",
+                "stopped",
+                "attention"
+              ]
+            },
+            "view_id": {
+              "pattern": "^view_[0-9a-f]{32}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "view_id",
+            "kind",
+            "revision",
+            "status",
+            "access",
+            "conflict",
+            "state",
+            "model_summary"
+          ],
+          "type": "object"
+        }
+      }
+    },
+    "operation_descriptor": {
+      "additionalProperties": false,
+      "properties": {
+        "approval": {
+          "enum": [
+            "none",
+            "owner_guarded",
+            "attended"
+          ],
+          "type": "string"
+        },
+        "binding": {
+          "pattern": "^[a-z0-9_-]+(?:\\.[a-z0-9_-]+)*$",
+          "type": "string"
+        },
+        "capability_requirements": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "effect": {
+          "enum": [
+            "none",
+            "read_local",
+            "read_remote",
+            "write_local",
+            "external_demo",
+            "external_live",
+            "lifecycle"
+          ],
+          "type": "string"
+        },
+        "failure_codes": {
+          "items": {
+            "pattern": "^[a-z0-9_]{1,64}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "id": {
+          "pattern": "^[a-z0-9_-]+(?:\\.[a-z0-9_-]+)*$",
+          "type": "string"
+        },
+        "input_schema": {
+          "type": "object"
+        },
+        "job_mode": {
+          "enum": [
+            "inline",
+            "async",
+            "persistent"
+          ],
+          "type": "string"
+        },
+        "model_visible": {
+          "type": "boolean"
+        },
+        "output_schema": {
+          "type": "object"
+        },
+        "profiles": {
+          "items": {
+            "enum": [
+              "live"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "safety": {
+          "additionalProperties": false,
+          "properties": {
+            "confirmation": {
+              "enum": [
+                "none",
+                "owner_policy",
+                "exact_prepared_intent"
+              ],
+              "type": "string"
+            },
+            "idempotency": {
+              "enum": [
+                "none",
+                "optional",
+                "required"
+              ],
+              "type": "string"
+            },
+            "readback": {
+              "enum": [
+                "none",
+                "when_supported",
+                "required"
+              ],
+              "type": "string"
+            },
+            "unknown_effect": {
+              "enum": [
+                "not_applicable",
+                "stop_and_reconcile"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "confirmation",
+            "idempotency",
+            "readback",
+            "unknown_effect"
+          ],
+          "type": "object"
+        },
+        "schema_revision": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "secret": {
+          "enum": [
+            "none",
+            "sensitive_input",
+            "model_forbidden"
+          ],
+          "type": "string"
+        },
+        "summary": {
+          "maxLength": 512,
+          "minLength": 1,
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "toolkit": {
+          "pattern": "^[a-z0-9_-]+(?:\\.[a-z0-9_-]+)*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "toolkit",
+        "title",
+        "summary",
+        "schema_revision",
+        "profiles",
+        "effect",
+        "approval",
+        "secret",
+        "job_mode",
+        "capability_requirements",
+        "input_schema",
+        "output_schema",
+        "model_visible",
+        "binding",
+        "failure_codes",
+        "safety"
+      ],
+      "type": "object"
+    },
+    "operation_failure": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "pattern": "^[a-z0-9_]{1,64}$",
+          "type": "string"
+        },
+        "effect": {
+          "enum": [
+            "known_no_effect",
+            "applied",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        "recovery": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "retry_safe": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "effect",
+        "retry_safe",
+        "recovery"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://algorover.ai/contracts/algorover-mcp-operation-contract-v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "payload": {
+      "additionalProperties": false,
+      "properties": {
+        "app_only_tools": {
+          "const": [
+            "algorover_result_state",
+            "algorover_view_open",
+            "algorover_view_get",
+            "algorover_view_act"
+          ]
+        },
+        "contract_version": {
+          "additionalProperties": false,
+          "properties": {
+            "major": {
+              "const": 1,
+              "type": "integer"
+            },
+            "minor": {
+              "maximum": 2,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "major",
+            "minor"
+          ],
+          "type": "object"
+        },
+        "meta_contract_digest": {
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "model_tools": {
+          "const": [
+            "algorover_connection_list",
+            "algorover_tool_search",
+            "algorover_tool_get",
+            "algorover_tool_execute",
+            "algorover_result_present",
+            "algorover_view_present"
+          ]
+        },
+        "operations": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "approval": {
+                "enum": [
+                  "none",
+                  "owner_guarded",
+                  "attended"
+                ],
+                "type": "string"
+              },
+              "binding": {
+                "pattern": "^[a-z0-9_-]+(?:\\.[a-z0-9_-]+)*$",
+                "type": "string"
+              },
+              "capability_requirements": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "uniqueItems": true
+              },
+              "effect": {
+                "enum": [
+                  "none",
+                  "read_local",
+                  "read_remote",
+                  "write_local",
+                  "external_demo",
+                  "external_live",
+                  "lifecycle"
+                ],
+                "type": "string"
+              },
+              "failure_codes": {
+                "items": {
+                  "pattern": "^[a-z0-9_]{1,64}$",
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "id": {
+                "pattern": "^[a-z0-9_-]+(?:\\.[a-z0-9_-]+)*$",
+                "type": "string"
+              },
+              "input_schema": {
+                "type": "object"
+              },
+              "job_mode": {
+                "enum": [
+                  "inline",
+                  "async",
+                  "persistent"
+                ],
+                "type": "string"
+              },
+              "model_visible": {
+                "type": "boolean"
+              },
+              "output_schema": {
+                "type": "object"
+              },
+              "profiles": {
+                "items": {
+                  "enum": [
+                    "live"
+                  ],
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array",
+                "uniqueItems": true
+              },
+              "safety": {
+                "additionalProperties": false,
+                "properties": {
+                  "confirmation": {
+                    "enum": [
+                      "none",
+                      "owner_policy",
+                      "exact_prepared_intent"
+                    ],
+                    "type": "string"
+                  },
+                  "idempotency": {
+                    "enum": [
+                      "none",
+                      "optional",
+                      "required"
+                    ],
+                    "type": "string"
+                  },
+                  "readback": {
+                    "enum": [
+                      "none",
+                      "when_supported",
+                      "required"
+                    ],
+                    "type": "string"
+                  },
+                  "unknown_effect": {
+                    "enum": [
+                      "not_applicable",
+                      "stop_and_reconcile"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "confirmation",
+                  "idempotency",
+                  "readback",
+                  "unknown_effect"
+                ],
+                "type": "object"
+              },
+              "schema_revision": {
+                "pattern": "^sha256:[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "secret": {
+                "enum": [
+                  "none",
+                  "sensitive_input",
+                  "model_forbidden"
+                ],
+                "type": "string"
+              },
+              "summary": {
+                "maxLength": 512,
+                "minLength": 1,
+                "type": "string"
+              },
+              "title": {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              },
+              "toolkit": {
+                "pattern": "^[a-z0-9_-]+(?:\\.[a-z0-9_-]+)*$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "toolkit",
+              "title",
+              "summary",
+              "schema_revision",
+              "profiles",
+              "effect",
+              "approval",
+              "secret",
+              "job_mode",
+              "capability_requirements",
+              "input_schema",
+              "output_schema",
+              "model_visible",
+              "binding",
+              "failure_codes",
+              "safety"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "schema": {
+          "const": "algorover-mcp-operation-contract-v1"
+        },
+        "surfaces": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "audience": {
+                "enum": [
+                  "live",
+                  "live_app"
+                ],
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "ordinary",
+                  "app"
+                ],
+                "type": "string"
+              },
+              "model_tools": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "profile": {
+                "enum": [
+                  "live"
+                ],
+                "type": "string"
+              },
+              "route": {
+                "const": "/mcp/live"
+              }
+            },
+            "required": [
+              "route",
+              "profile",
+              "audience",
+              "kind",
+              "model_tools"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema",
+        "contract_version",
+        "model_tools",
+        "app_only_tools",
+        "meta_contract_digest",
+        "surfaces",
+        "operations"
+      ],
+      "type": "object"
+    },
+    "registry_digest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "registry_digest",
+    "payload"
+  ],
+  "title": "AlgoRover MCP Operation Contract V1",
+  "type": "object"
+}

@@ -1,0 +1,149 @@
+{
+  "_meta": {
+    "algorover/view": {
+      "kind": "task",
+      "view_id": "view_00000000000000000000000000000014"
+    }
+  },
+  "content": [
+    {
+      "text": "AlgoRover task of this conversation: strategy trend-alpha@1.2.0. Stages: needs done, recommend done, backtest done, configure done, account done, confirm done, run done. References: backtest job_aaaaaaaaaaaaaaaaaaaaaaaa, configuration default revision 3, instance si_abcdefgh (BINANCE demo).",
+      "type": "text"
+    }
+  ],
+  "structuredContent": {
+    "access": "owner",
+    "conflict": false,
+    "kind": "task",
+    "model_summary": "",
+    "revision": 5,
+    "state": {
+      "history": [],
+      "profile": "live",
+      "projection": {
+        "installed": true,
+        "instance": {
+          "actual_state": "running",
+          "risk_mode": "normal"
+        },
+        "latest_run": {
+          "completed_at": "2026-10-12T09:16:02Z",
+          "metrics": {
+            "max_drawdown_pct": 7.3,
+            "return_pct": 12.5,
+            "sharpe": 1.4
+          },
+          "period": {
+            "end": "2026-10-12T00:00:00+00:00",
+            "start": "2026-09-12T00:00:00+00:00"
+          },
+          "period_days": 30,
+          "preset": "default",
+          "run_ref": "20261012-091414-932407"
+        },
+        "names": {},
+        "read_at": "2027-01-15T08:00:30Z",
+        "signed_in": true
+      },
+      "recommendation": null,
+      "refreshed_at": 1800000030.0,
+      "stages": [
+        {
+          "stage": "needs",
+          "status": "done"
+        },
+        {
+          "stage": "recommend",
+          "status": "done"
+        },
+        {
+          "stage": "backtest",
+          "status": "done"
+        },
+        {
+          "stage": "configure",
+          "status": "done"
+        },
+        {
+          "stage": "account",
+          "status": "done"
+        },
+        {
+          "stage": "confirm",
+          "status": "done"
+        },
+        {
+          "stage": "run",
+          "status": "done"
+        }
+      ],
+      "steps": {
+        "backtests": [
+          {
+            "at": "2027-01-15T08:00:30Z",
+            "job_ref": "job_aaaaaaaaaaaaaaaaaaaaaaaa",
+            "view_id": "view_00000000000000000000000000000007"
+          }
+        ],
+        "configuration": {
+          "at": "2027-01-15T08:00:30Z",
+          "configuration": "default",
+          "revision": 3,
+          "view_id": "view_00000000000000000000000000000007"
+        },
+        "instance": {
+          "at": "2027-01-15T08:00:30Z",
+          "instance_id": "si_abcdefgh",
+          "mode": "demo",
+          "venue": "BINANCE",
+          "view_id": "view_00000000000000000000000000000008"
+        }
+      },
+      "strategy": {
+        "slug": "trend-alpha",
+        "version": "1.2.0"
+      },
+      "timeline": [
+        {
+          "at": "2027-01-15T08:00:30Z",
+          "configuration": "default",
+          "revision": 2,
+          "slug": "trend-alpha",
+          "type": "configuration_viewed",
+          "version": "1.2.0",
+          "view_id": "view_00000000000000000000000000000007"
+        },
+        {
+          "at": "2027-01-15T08:00:30Z",
+          "configuration": "default",
+          "revision": 3,
+          "slug": "trend-alpha",
+          "type": "configuration",
+          "version": "1.2.0",
+          "view_id": "view_00000000000000000000000000000007"
+        },
+        {
+          "at": "2027-01-15T08:00:30Z",
+          "job_ref": "job_aaaaaaaaaaaaaaaaaaaaaaaa",
+          "slug": "trend-alpha",
+          "type": "backtest",
+          "version": "1.2.0",
+          "view_id": "view_00000000000000000000000000000007"
+        },
+        {
+          "at": "2027-01-15T08:00:30Z",
+          "instance_id": "si_abcdefgh",
+          "mode": "demo",
+          "slug": "trend-alpha",
+          "type": "instance",
+          "venue": "BINANCE",
+          "version": "1.2.0",
+          "view_id": "view_00000000000000000000000000000008"
+        }
+      ],
+      "updated_at": "2027-01-15T08:00:30Z"
+    },
+    "status": "ready",
+    "view_id": "view_00000000000000000000000000000014"
+  }
+}

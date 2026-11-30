@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "algorover"
+dynamic = ["version"]
+description = "Agent-facing CLI for backtesting and running trading strategies"
+requires-python = ">=3.12"
+dependencies = [
+  "algorover-core==0.1.0",
+  "nautilus_trader==1.231.26",
+  "algorover-backtest-core[reporting]==0.1.0",
+  "longbridge==4.5.0; sys_platform != 'linux'",
+  "coinbase-advanced-py==2.0.0rc1; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+  "aiohttp==3.14.3; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+  "tqdm>=4.67.3,<5",
+  "eth-account==0.13.7",
+]
+
+[project.scripts]
+algorover = "algorover.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/algorover"]
+
+[tool.hatch.version]
+path = "src/algorover/VERSION"
+pattern = "^(?P<version>(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*))$"

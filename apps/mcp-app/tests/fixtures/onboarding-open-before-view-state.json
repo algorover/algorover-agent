@@ -1,0 +1,5 @@
+{
+  "release": "up to 1.3.17 (before ADR 0020): no view; the questionnaire lived in the card",
+  "structuredContent": {"schema": "algorover-strategy-onboarding-v1", "profile": "live", "locale": "zh-CN", "questionnaire_version": "2.0"},
+  "_meta": {}
+}

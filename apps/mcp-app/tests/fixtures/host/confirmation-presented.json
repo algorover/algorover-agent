@@ -1,0 +1,69 @@
+{
+  "_meta": {
+    "algorover/confirmation": {
+      "binding_id": "binding_00000000000000000000000000000001",
+      "details": {
+        "evidence": null,
+        "kind": "trading_prepared_intent",
+        "prepared": {
+          "consumed_by": null,
+          "expires_at": "2027-01-15T08:10:00Z",
+          "mode": "live",
+          "plan": {
+            "instruments": [
+              {
+                "bar_types": [
+                  "BTCUSDT-PERP.BINANCE-1-HOUR-LAST-EXTERNAL"
+                ],
+                "instrument_id": "BTCUSDT-PERP.BINANCE",
+                "leverage": 3,
+                "leverage_control": "set_and_verify"
+              }
+            ],
+            "max_total_exposure_fraction": 0.5,
+            "notices": [
+              {
+                "code": "position_mode_unverified",
+                "parameters": {
+                  "venue": "BINANCE"
+                }
+              }
+            ],
+            "starting_capital_policy": "exchange_account_total_at_start_v1"
+          },
+          "prepared_ref": "pi_abcdefghijklmnopqrst",
+          "risk_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "summary": {
+            "display_name": "Netting DCA 1.2.0",
+            "preset": "default",
+            "strategy": "netting-dca",
+            "version": "1.2.0"
+          },
+          "venue": "BINANCE"
+        }
+      },
+      "expires_at": "2027-01-15T08:10:00Z",
+      "result_ref": "rr_00000000000000000000000000000001",
+      "revision": 0,
+      "snapshot": {
+        "kind": "attended_confirmation",
+        "resource_refs": [
+          "si_abcdefghijklmnopqrst"
+        ],
+        "summary": "Start the prepared deployment pi_abcdefghijklmnopqrst on BINANCE Live (real funds).\nStrategy: Netting DCA 1.2.0, preset default\nInstruments: BTCUSDT-PERP.BINANCE\nBar types: BTCUSDT-PERP.BINANCE-1-HOUR-LAST-EXTERNAL\nLeverage: BTCUSDT-PERP.BINANCE 3x (set and verified at connect)\nMax total exposure: 50%\nStarting capital: exchange_account_total_at_start_v1\nConfirm before: 2027-01-15T08:10:00Z\nNotice: the platform cannot read whether this account is one-way or hedge; a mismatch is rejected by the exchange when an order is sent (BINANCE)",
+        "title": "Start prepared strategy"
+      }
+    },
+    "openai/outputTemplate": "ui://algorover/runtime-confirmation-v1/4444444444444444444444444444444444444444444444444444444444444444.html"
+  },
+  "content": [
+    {
+      "text": "Confirmation required: Start prepared strategy.\nStart the prepared deployment pi_abcdefghijklmnopqrst on BINANCE Live (real funds).\nStrategy: Netting DCA 1.2.0, preset default\nInstruments: BTCUSDT-PERP.BINANCE\nBar types: BTCUSDT-PERP.BINANCE-1-HOUR-LAST-EXTERNAL\nLeverage: BTCUSDT-PERP.BINANCE 3x (set and verified at connect)\nMax total exposure: 50%\nStarting capital: exchange_account_total_at_start_v1\nConfirm before: 2027-01-15T08:10:00Z\nNotice: the platform cannot read whether this account is one-way or hedge; a mismatch is rejected by the exchange when an order is sent (BINANCE)\nThe user reviews and confirms this exact intent in the AlgoRover confirmation card (or the Dashboard). Do not run the operation again and do not claim it has run; read its state afterwards.",
+      "type": "text"
+    }
+  ],
+  "structuredContent": {
+    "presented": true,
+    "result_ref": "rr_00000000000000000000000000000001"
+  }
+}

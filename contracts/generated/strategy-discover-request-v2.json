@@ -1,0 +1,16 @@
+{
+  "diversity": "strategy_family",
+  "filters": {
+    "asset": [
+      "BTC"
+    ],
+    "recommendable_only": true,
+    "venue": [
+      "BINANCE"
+    ]
+  },
+  "limit": 10,
+  "locale": "zh-CN",
+  "objective": "relevance",
+  "query": "BTC trend"
+}

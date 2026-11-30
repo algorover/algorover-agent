@@ -1,0 +1,78 @@
+{
+  "mappings": [
+    {
+      "operation_id": "catalog.strategy.discover",
+      "owner": "server/src/modules/mcp/tools/discover-strategies.ts",
+      "schema_revision": "sha256:9098f1012a580f012f10c2842b4b8e0f33ac401c4de91de25c2d9541b6d178b7"
+    },
+    {
+      "operation_id": "catalog.strategy.search",
+      "owner": "server/src/modules/mcp/tools/search-strategies.ts",
+      "schema_revision": "sha256:b7df5ced7922d056b6d3c064cb6658420ddb777b118e01fb928430518425f3cc"
+    },
+    {
+      "operation_id": "catalog.strategy.inspect",
+      "owner": "server/src/modules/mcp/tools/inspect-strategy.ts",
+      "schema_revision": "sha256:3bad0806f57e54408f1ffdfa8ddf0a52b10c12123ec9b9144ccbf403a269c19a"
+    },
+    {
+      "operation_id": "catalog.strategy.recommend",
+      "owner": "server/src/modules/recommendations/input-schema.ts + server/src/modules/mcp/tools/recommend-strategies.ts",
+      "schema_revision": "sha256:5fe374ba9084bbce8de5313537860c4673d726ccac363d66ab2d4573df4474ad",
+      "versions": [
+        "2.0",
+        "3.0"
+      ]
+    },
+    {
+      "operation_id": "trading.instance.prepare",
+      "owner": "python/algorover-live/src/algorover/trading_engine/prepare.py (via the trading service; no released remote equivalent)",
+      "schema_revision": "sha256:a012658dc9fd84d36bc909a5937e57f65cb099e30ff2ecdcb207bfca2df5b55f"
+    },
+    {
+      "operation_id": "strategy.market.discover",
+      "owner": "python/algorover-live/src/algorover/venues/preflight.py",
+      "schema_revision": "sha256:d78e760a1ea7eac43ef745c14af787f2536d6b0ac13e1bc0c452aa0b37697fd3",
+      "surface": "application_peer_only"
+    },
+    {
+      "operation_id": "strategy.venue.availability",
+      "owner": "python/algorover-live/src/algorover/services/venue_availability.py",
+      "schema_revision": "sha256:894937e0741f0a3974d24d249f3a01d4ab31f177667525c16d48bafa98ac1fde",
+      "surface": "application_peer_only"
+    },
+    {
+      "operation_id": "workspace.configuration.get",
+      "owner": "python/algorover-live/src/algorover/strategies/workspace.py",
+      "schema_revision": "sha256:b39c84c825daf493fe8b4265e130de1a26d2db07729cbfb584750db6665ad236",
+      "surface": "application_peer_only"
+    },
+    {
+      "operation_id": "workspace.configuration.open",
+      "owner": "python/algorover-live/src/algorover/strategies/workspace.py",
+      "schema_revision": "sha256:6fa2641b3495438d9931d21c6649f753f3a3bc8c7d0cf6aee6e9817a0e2ee928",
+      "surface": "application_peer_only"
+    },
+    {
+      "operation_id": "workspace.configuration.save",
+      "owner": "python/algorover-live/src/algorover/strategies/workspace.py",
+      "schema_revision": "sha256:5d121a5bdf499a5a03ff8ba0fc353d8aefc1ef8727b95cc6efa628ef3f3aafb9",
+      "surface": "application_peer_only"
+    },
+    {
+      "operation_id": "workspace.configuration.reset",
+      "owner": "python/algorover-live/src/algorover/strategies/workspace.py",
+      "schema_revision": "sha256:473e4f303c24f94ba54fa5179242ea8f2975f11cd9d170278b315765124392b9",
+      "surface": "application_peer_only"
+    },
+    {
+      "operation_id": "data.prepare.start",
+      "owner": "python/algorover-live/src/algorover/runtime_operations.py",
+      "schema_revision": "sha256:b9dba5a82f111b8a972bb0d69ddf719f20fbac2ae9c4f8ac37703e78f49677b3",
+      "surface": "application_peer_only"
+    }
+  ],
+  "schema": "algorover-business-owner-parity-v1",
+  "server_discover_owner_export_digest": "sha256:52aab3a7a02ae707b804bb195941fa66910096f7d9ae31007e842c85d60ce86d",
+  "server_owner_export_digest": "sha256:b046652032d4c24b715300d676ab601102da3978e79fec908d3d81861040bfb5"
+}

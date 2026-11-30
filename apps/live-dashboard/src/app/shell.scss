@@ -1,0 +1,497 @@
+.app-shell {
+	min-height: 100vh;
+	display: grid;
+	grid-template-columns: 240px minmax(0, 1fr);
+	background: var(--canvas);
+	transition: grid-template-columns 0.2s ease;
+
+	&.sidebar-collapsed {
+		grid-template-columns: 60px minmax(0, 1fr);
+	}
+}
+
+.sidebar {
+	height: 100vh;
+	position: sticky;
+	top: 0;
+
+	// A sticky box is its own stacking context: without a level of its own, positioned page content
+	// (the strategy cards) paints over what the sidebar opens beside itself (the activity card of the
+	// icon rail). Above the page, below every overlay (1700 and up).
+	z-index: 100;
+	padding: 16px 8px;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	background: var(--sidebar);
+	border-right: 1px solid var(--divider);
+
+	// Pages on top; the account menu alone at the foot (it holds language, appearance, version and community).
+	nav,
+	.sidebar-tools {
+		display: grid;
+		gap: 4px;
+
+		button {
+			min-height: 42px;
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			border: 0;
+			border-radius: 8px;
+			padding: 10px 12px;
+			color: var(--text-secondary);
+			background: transparent;
+			font-size: 14px;
+			line-height: 22px;
+			text-align: left;
+			cursor: pointer;
+			transition:
+				background 0.15s,
+				color 0.15s;
+
+			&:hover {
+				background: var(--hover);
+				color: var(--text);
+			}
+
+			&.active {
+				color: var(--text);
+				font-weight: 600;
+				background: var(--selected);
+			}
+
+			svg {
+				flex: 0 0 auto;
+			}
+		}
+	}
+
+	.sidebar-tools {
+		margin-top: auto;
+		padding-top: 12px;
+
+		.nav-text {
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+
+		// The 24px avatar sits on the same axis as the 19px page icons above it.
+		.account-trigger {
+			gap: 10px;
+			padding-left: 10px;
+			color: var(--text);
+		}
+	}
+}
+
+// Signed in: the picture, else the initial in inverted colors; signed out: a muted glyph.
+.account-avatar {
+	display: inline-grid;
+	flex: 0 0 auto;
+	place-items: center;
+	border-radius: 50%;
+	background: var(--text);
+	color: var(--canvas);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1;
+	object-fit: cover;
+
+	&.signed-out {
+		background: var(--text-muted);
+	}
+}
+
+// The environment in the account menu (outside production); the title holds the Marketplace origin.
+.runtime {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--text-muted);
+	font-size: 12px;
+	line-height: 18px;
+
+	i {
+		height: 6px;
+		width: 6px;
+		flex: 0 0 auto;
+		border-radius: 50%;
+		background: var(--brand);
+		box-shadow: 0 0 0 3px var(--brand-soft);
+	}
+}
+
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 2px 8px 18px;
+	font-weight: 600;
+	font-size: 14px;
+	line-height: 22px;
+	letter-spacing: -0.2px;
+	color: var(--text);
+
+	&-mark {
+		width: 28px;
+		height: 28px;
+		display: block;
+		flex: 0 0 auto;
+		border-radius: 8px;
+		object-fit: contain;
+	}
+
+	&-name {
+		white-space: nowrap;
+	}
+}
+
+.brand-link {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 0;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	cursor: pointer;
+
+	&:focus-visible {
+		outline: 2px solid var(--brand-text);
+		outline-offset: 3px;
+	}
+}
+
+.sidebar-toggle {
+	width: 28px;
+	height: 28px;
+	margin-left: auto;
+	display: grid;
+	place-items: center;
+	flex: 0 0 auto;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--text-secondary);
+	cursor: pointer;
+	transition:
+		background 0.15s,
+		color 0.15s;
+
+	&:hover {
+		background: var(--hover);
+		color: var(--text);
+	}
+}
+
+.nav {
+	&-label {
+		font-size: 10px;
+		line-height: 16px;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--text-disabled);
+		padding: 0 12px;
+		margin: 0 0 4px;
+	}
+
+	&-text {
+		white-space: nowrap;
+	}
+
+	&-login-badge {
+		margin-left: auto;
+		border-radius: 4px;
+		background: var(--hover);
+		padding: 0 6px;
+		color: var(--warning);
+		font-size: 12px;
+		font-weight: 500;
+		line-height: 20px;
+		white-space: nowrap;
+	}
+}
+
+.sidebar-collapsed {
+	.sidebar {
+		padding-inline: 8px;
+
+		nav button,
+		.sidebar-tools button {
+			justify-content: center;
+			padding-inline: 0;
+		}
+	}
+
+	.brand {
+		flex-direction: column;
+		justify-content: center;
+		gap: 12px;
+		padding: 0 0 14px;
+	}
+
+	.brand-name,
+	.nav-label,
+	.nav-text,
+	.nav-login-badge {
+		display: none;
+	}
+
+	.sidebar-toggle {
+		margin-left: 0;
+	}
+}
+
+.main {
+	min-width: 0;
+
+	/* The top bar only: pages nest their own <header> elements (account sections, cards) inside .content. */
+	> header {
+		height: 60px;
+		position: sticky;
+		top: 0;
+		z-index: 3;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 30px;
+		border-bottom: 1px solid var(--divider);
+		background: var(--canvas);
+	}
+}
+
+.crumb {
+	color: var(--text-disabled);
+	font-size: 12px;
+	line-height: 20px;
+
+	span {
+		margin: 0 6px;
+		color: var(--text-disabled);
+	}
+
+	b {
+		color: var(--text);
+		font-weight: 500;
+	}
+}
+
+/* Where the Runtime this page comes from runs: the user's VPS (remote mode), or quietly this computer. */
+.placement-badge {
+	flex: none;
+	border: 1px solid var(--brand-border);
+	border-radius: 999px;
+	background: var(--brand-soft);
+	padding: 0 10px;
+	color: var(--brand-text);
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 22px;
+	white-space: nowrap;
+	cursor: default;
+
+	&.local {
+		border-color: var(--border);
+		background: transparent;
+		color: var(--text-muted);
+	}
+
+	/* No service manager runs AlgoRover: it has to be opened again after a reboot. */
+	&.warning {
+		border-color: var(--warning-border);
+		background: var(--warning-soft);
+		color: var(--warning);
+	}
+}
+
+.content {
+	max-width: 1600px;
+	margin: 0 auto;
+	padding: 28px 24px 48px;
+}
+
+.strategy-card-grid {
+	display: grid;
+
+	/* Up to three columns of at least 320px, as many as the content width holds; one column never overflows. */
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, max(320px, (100% - 32px) / 3)), 1fr));
+	gap: 16px;
+}
+
+.workspace-surface {
+	position: relative;
+	padding: 22px;
+	border: 1px solid var(--divider);
+	border-radius: 14px;
+	background: var(--surface);
+}
+
+.workspace-surface-title {
+	min-width: 0;
+}
+
+.strategies-filterbar {
+	display: flex;
+	flex-direction: row;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 20px;
+	height: auto;
+	min-height: 0;
+
+	> * {
+		flex: 0 0 auto;
+	}
+}
+
+.eyebrow {
+	font-size: 12px;
+	line-height: 20px;
+	color: var(--brand-text);
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	margin: 0 0 8px;
+}
+
+// Layout only: the colors come from the Alert's destructive variant.
+.notice {
+	margin: -8px 0 16px;
+	padding: 9px 8px 9px 13px;
+	border-radius: 8px;
+	font-size: 14px;
+	line-height: 22px;
+	font-weight: 500;
+}
+
+.positive {
+	color: var(--positive) !important;
+}
+
+.negative {
+	color: var(--negative) !important;
+}
+
+dl {
+	margin: 5px 0;
+}
+
+dt {
+	color: var(--text-muted);
+}
+
+dd {
+	margin: 0;
+	max-width: 64%;
+	font-weight: 500;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	text-align: right;
+}
+
+// The confirmation dialog's fact list: label | value, values wrap instead of being cut,
+// and use the whole row (the global dd above is for one-line key/value rows).
+.confirm-facts {
+	margin: 0;
+
+	dt {
+		white-space: nowrap;
+	}
+
+	dd {
+		max-width: none;
+		white-space: normal;
+		overflow: visible;
+		overflow-wrap: anywhere;
+		text-align: left;
+		font-weight: 400; // CJK fallback fonts have no 550: one weight for every value
+	}
+}
+
+.empty {
+	min-height: 100%;
+	display: grid;
+	place-items: center;
+	color: var(--text-muted);
+	font-size: 14px;
+	line-height: 22px;
+}
+
+.spin {
+	animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (max-width: 1200px) {
+	.workspace-surface {
+		padding: 18px;
+	}
+
+	.strategies-filterbar {
+		flex-direction: column;
+		align-items: stretch;
+		justify-content: flex-start;
+		height: auto;
+		min-height: 0;
+	}
+}
+
+@media (max-width: 720px) {
+	.sidebar {
+		height: 100dvh;
+		overflow-y: auto;
+	}
+
+	.main > header {
+		height: auto;
+		min-height: 60px;
+		align-items: flex-start;
+		gap: 12px;
+		padding: 12px 16px;
+		position: static;
+	}
+
+	.content {
+		padding: 22px 16px 40px;
+	}
+
+	.strategy-card-grid {
+		grid-template-columns: 1fr;
+		gap: 14px;
+	}
+
+	.strategies-filterbar {
+		align-items: stretch;
+	}
+
+	.workspace-surface {
+		margin-inline: -2px;
+		padding: 14px;
+		border-radius: 12px;
+	}
+
+	.crumb {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+}
+
+.runtime-empty {
+	margin: 0;
+	padding: 28px 18px;
+	color: var(--text-muted);
+	font-size: 14px;
+	line-height: 22px;
+}

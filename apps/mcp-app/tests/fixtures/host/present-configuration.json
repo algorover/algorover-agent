@@ -1,0 +1,131 @@
+{
+  "_meta": {
+    "algorover/view": {
+      "kind": "configuration",
+      "view_id": "view_00000000000000000000000000000007"
+    }
+  },
+  "content": [
+    {
+      "text": "AlgoRover configuration view: ready.",
+      "type": "text"
+    }
+  ],
+  "structuredContent": {
+    "access": "owner",
+    "conflict": false,
+    "kind": "configuration",
+    "model_summary": "",
+    "revision": 0,
+    "state": {
+      "action_error": null,
+      "backtest": null,
+      "configuration": "default",
+      "last_run": {
+        "metrics": {
+          "max_drawdown_pct": 4.0,
+          "return_pct": 3.0,
+          "sharpe": 0.9
+        },
+        "period": {
+          "end": "2026-09-29",
+          "start": "2026-07-01"
+        },
+        "revision": 1,
+        "run_ref": "20261001-000000-000001",
+        "settings": {
+          "leverage": 3,
+          "maker_fee_bps": 2,
+          "max_equivalent_leverage": 2.0,
+          "starting_balance": 5000,
+          "taker_fee_bps": 5
+        }
+      },
+      "refreshed_at": 1800000030.0,
+      "runs_checked": true,
+      "saved_revision": null,
+      "strategy": {
+        "directory": "trend_alpha",
+        "slug": "trend-alpha",
+        "version": "1.2.0"
+      },
+      "unavailable": null,
+      "workspace": {
+        "configurations": [
+          "default"
+        ],
+        "conflicts": [],
+        "constraints": {
+          "fee_bps": {
+            "maximum": 10000,
+            "minimum": 0
+          },
+          "leverage_options": [
+            1,
+            2,
+            3,
+            5,
+            20
+          ],
+          "max_equivalent_leverage": {
+            "maximum": 125,
+            "minimum_exclusive": 0
+          },
+          "starting_balance": {
+            "maximum": 1000000000000.0,
+            "minimum": 1
+          }
+        },
+        "defaults": {
+          "maker_fee_bps": 2,
+          "taker_fee_bps": 5
+        },
+        "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "display_name": "Trend Alpha",
+        "display_names": {},
+        "editable": true,
+        "estimate": {
+          "max_notional": 15000.0,
+          "order_notional": 3000.0
+        },
+        "leg_id": "binance",
+        "name": "default",
+        "revision": 2,
+        "settings": {
+          "leverage": 3,
+          "maker_fee_bps": null,
+          "max_equivalent_leverage": 2.0,
+          "max_total_exposure_fraction": 0.5,
+          "order_fraction": 0.1,
+          "starting_balance": 10000,
+          "taker_fee_bps": null
+        },
+        "sizing_managed": true,
+        "source": "user_override",
+        "stale": false,
+        "target": {
+          "account_type": "MARGIN",
+          "base_currency": "USDT",
+          "id": "binance",
+          "label": "Binance",
+          "markets": [
+            {
+              "bar_type": "BTCUSDT-PERP.BINANCE-1-HOUR-LAST-EXTERNAL",
+              "instrument_id": "BTCUSDT-PERP.BINANCE"
+            }
+          ],
+          "oms_type": "NETTING",
+          "venue": "BINANCE"
+        },
+        "targets": [
+          {
+            "id": "binance",
+            "label": "Binance"
+          }
+        ]
+      }
+    },
+    "status": "ready",
+    "view_id": "view_00000000000000000000000000000007"
+  }
+}

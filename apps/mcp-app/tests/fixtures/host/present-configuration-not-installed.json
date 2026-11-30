@@ -1,0 +1,41 @@
+{
+  "_meta": {
+    "algorover/view": {
+      "kind": "configuration",
+      "view_id": "view_00000000000000000000000000000016"
+    }
+  },
+  "content": [
+    {
+      "text": "AlgoRover configuration of thrush-scalper@1.0.2 is unavailable: strategy_not_installed. The strategy is not installed here, so it has no saved configuration; do not show this card again for it. Its rules, published validation and risks are read with catalog.strategy.inspect (this slug and version). Configuring or backtesting it needs this exact version installed first, with the user's consent.",
+      "type": "text"
+    }
+  ],
+  "structuredContent": {
+    "access": "owner",
+    "conflict": false,
+    "kind": "configuration",
+    "model_summary": "",
+    "revision": 0,
+    "state": {
+      "action_error": null,
+      "backtest": null,
+      "configuration": "default",
+      "last_run": null,
+      "refreshed_at": 1800000030.0,
+      "runs_checked": false,
+      "saved_revision": null,
+      "strategy": {
+        "directory": "thrush_scalper",
+        "slug": "thrush-scalper",
+        "version": "1.0.2"
+      },
+      "unavailable": {
+        "code": "strategy_not_installed"
+      },
+      "workspace": null
+    },
+    "status": "unavailable",
+    "view_id": "view_00000000000000000000000000000016"
+  }
+}

@@ -1,0 +1,4 @@
+# Ordinary isolated build tools. build-requirements.txt is an explicit replay lock.
+build>=1.5.0
+hatchling>=1.27
+editables>=0.5

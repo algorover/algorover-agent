@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://algorover.ai/contracts/runtime-upload-plan-v1.schema.json",
+  "title": "AlgoRover Product R2 Upload Plan V1",
+  "type": "object",
+  "required": ["schema", "product", "environment", "base_url", "remote_root", "version", "phases", "objects", "credentials_included", "upload_performed"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "algorover-r2-upload-plan-v1"},
+    "product": {"const": "live"},
+    "environment": {"const": "production"},
+    "base_url": {"type": "string", "pattern": "^https://"},
+    "remote_root": {"type": "string"},
+    "version": {"type": "string"},
+    "phases": {"type": "array", "minItems": 4, "maxItems": 4},
+    "objects": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["path", "size", "sha256", "phase", "cache_control"],
+        "additionalProperties": false,
+        "properties": {
+          "path": {"type": "string"}, "size": {"type": "integer", "minimum": 1},
+          "sha256": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "phase": {"enum": [1, 2, 4]}, "cache_control": {"type": "string"}
+        }
+      }
+    },
+    "credentials_included": {"const": false},
+    "upload_performed": {"const": false}
+  }
+}

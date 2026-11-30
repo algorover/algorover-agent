@@ -1,0 +1,34 @@
+{
+  "name": "algorover",
+  "version": "0.0.0",
+  "description": "Lightweight router for the local AlgoRover Live Runtime Host.",
+  "author": {
+    "name": "AlgoRover"
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/algorover-setup/SKILL.md"
+    }
+  },
+  "interface": {
+    "displayName": "AlgoRover Live",
+    "shortDescription": "Backtest and run strategies on this computer or your own VPS.",
+    "longDescription": "Mention AlgoRover Live alone to open the Dashboard and interactive strategy onboarding. Route specific strategy, backtest and attended paper/demo/live requests to the AlgoRover Runtime, which runs on this computer or on your own Linux VPS so strategies keep running while the computer is off.",
+    "developerName": "AlgoRover",
+    "websiteURL": "https://www.algorover.ai/",
+    "privacyPolicyURL": "https://www.algorover.ai/privacy/",
+    "termsOfServiceURL": "https://www.algorover.ai/terms/",
+    "category": "Productivity",
+    "brandColor": "#00E599",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png",
+    "capabilities": [],
+    "defaultPrompt": [
+      "Set up AlgoRover Live on this computer or my own VPS, open the Dashboard, then start the interactive strategy onboarding.",
+      "启动 AlgoRover Live（可选本机或自己的 VPS 运行），打开 Dashboard，然后立即开始交互式策略引导。",
+      "AlgoRover Live를 이 컴퓨터 또는 내 VPS에 준비하고 대시보드를 연 다음 대화형 전략 안내를 바로 시작하세요."
+    ]
+  }
+}

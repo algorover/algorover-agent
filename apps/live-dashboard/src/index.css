@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+/* Theme tokens from the AlgoRover design system (Design.md §3, 2026-10-27): dark is the default,
+   html[data-theme="light"] swaps the values. Pages use these variables; they never write colors, and the
+   two themes differ only in color. */
+:root {
+	color-scheme: dark;
+	font-family:
+		Inter,
+		-apple-system,
+		BlinkMacSystemFont,
+		"Segoe UI",
+		"PingFang SC",
+		"Hiragino Sans GB",
+		"Microsoft YaHei",
+		"Helvetica Neue",
+		Helvetica,
+		Arial,
+		sans-serif;
+	color: var(--text);
+	background: var(--canvas);
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+	--font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+	--radius: 0.5rem;
+
+	/* Surfaces */
+	--canvas: #000;
+	--sidebar: #0a0a0a;
+	--surface: #121212;
+	--surface-input: #1c1c1c;
+	--hover: #262626;
+	--selected: #363636;
+
+	/* Lines */
+	--divider: #262626;
+	--control-border: #363636;
+	--border-strong: #484848;
+
+	/* Text */
+	--text: #f5f5f5;
+	--text-secondary: #b5b5b5;
+	--text-muted: #929292;
+	--text-disabled: #737373;
+
+	/* Neutral tags (strategy type, period, risk) */
+	--tag: #262626;
+	--tag-text: #b5b5b5;
+
+	/* Brand: --brand fills (primary buttons, dots, bars) and stays the same in both themes; --brand-text is
+	   brand-colored text, icons, outlines and selection borders, darkened in light so it reads on white. */
+	--brand: #05ed96;
+	--brand-hover: #3ff3b0;
+	--brand-active: #04d487;
+	--brand-ink: #000;
+	--brand-text: #05ed96;
+
+	/* Rises and profits, falls and losses. In dark, positive equals the brand green; keep them apart anyway. */
+	--positive: #05ed96;
+	--negative: #ff777b;
+	--warning: #ebcb90;
+
+	/* Tints follow the current theme's colors. */
+	--brand-faint: color-mix(in srgb, var(--brand) 8%, transparent);
+	--brand-soft: color-mix(in srgb, var(--brand) 12%, transparent);
+	--brand-border: color-mix(in srgb, var(--brand-text) 35%, transparent);
+	--negative-soft: color-mix(in srgb, var(--negative) 10%, transparent);
+	--negative-border: color-mix(in srgb, var(--negative) 35%, transparent);
+	--warning-soft: color-mix(in srgb, var(--warning) 10%, transparent);
+	--warning-border: color-mix(in srgb, var(--warning) 35%, transparent);
+
+	/* Solid red danger fills (the top notice, destructive toasts, danger buttons): white text in both themes. */
+	--danger: #ef4444;
+	--danger-strong: #dc2626;
+	--danger-ink: #fff;
+
+	--overlay-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+	--activity-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+	--dialog-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+	--backdrop: rgba(0, 0, 0, 0.6);
+
+	/* Chart lines that mark an instrument, not a rise or fall (the first instrument uses --brand-text). */
+	--chart-2: #22b8d8;
+	--chart-3: #f59e0b;
+	--chart-4: #4ade80;
+	--chart-5: #f472b6;
+	--chart-6: #94a3b8;
+
+	/* Menus and selects sit on the input layer. */
+	--menu: var(--surface-input);
+	--menu-hover: var(--hover);
+	--menu-border: var(--control-border);
+
+	/* shadcn roles */
+	--background: var(--canvas);
+	--foreground: var(--text);
+	--card: var(--surface);
+	--card-foreground: var(--text);
+	--primary: var(--brand);
+	--primary-foreground: var(--brand-ink);
+	--secondary: var(--surface-input);
+	--secondary-foreground: var(--text);
+	--muted: var(--surface-input);
+	--muted-foreground: var(--text-muted);
+	--accent: var(--hover);
+	--accent-foreground: var(--text);
+	--destructive: var(--danger);
+	--border: var(--divider);
+	--input: var(--control-border);
+	--ring: var(--brand-text);
+
+	/* Overlay layers */
+	--layer-backdrop: 1700;
+	--layer-dialog: 1900;
+	--layer-menu: 2100;
+	--layer-toast: 2300;
+	--layer-tooltip: 2400;
+}
+
+:root[data-theme="light"] {
+	color-scheme: light;
+	--canvas: #fff;
+	--sidebar: #fafafa;
+	--surface: #f7f7f7;
+	--surface-input: #f2f2f2;
+	--hover: #e5e5e5;
+	--selected: #dedede;
+	--divider: #e5e5e5;
+	--control-border: #dedede;
+	--border-strong: #bdbdbd;
+	--text: #111;
+	--text-secondary: #555;
+	--text-muted: #707070;
+	--text-disabled: #909090;
+	--tag: #ededed;
+	--tag-text: #555;
+	--brand-text: #00875d;
+	--positive: #00875d;
+	--negative: #eb4b6d;
+	--warning: #946200;
+	--overlay-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+	--activity-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+	--dialog-shadow: 0 24px 64px rgba(0, 0, 0, 0.16);
+	--backdrop: rgba(0, 0, 0, 0.4);
+	--chart-2: #0891b2;
+	--chart-3: #d97706;
+	--chart-4: #16a34a;
+	--chart-5: #db2777;
+	--chart-6: #64748b;
+}
+
+@theme inline {
+	--font-sans:
+		Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+		"Helvetica Neue", Helvetica, Arial, sans-serif;
+	--font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+	--radius-sm: 4px;
+	--radius-md: 6px;
+	--radius-lg: 8px;
+	--radius-xl: 14px;
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-surface: var(--surface);
+	--color-surface-input: var(--surface-input);
+	--color-hover: var(--hover);
+	--color-selected: var(--selected);
+	--color-menu: var(--menu);
+	--color-menu-hover: var(--menu-hover);
+	--color-menu-border: var(--menu-border);
+	--color-border-strong: var(--border-strong);
+	--color-text-secondary: var(--text-secondary);
+	--color-text-disabled: var(--text-disabled);
+	--color-brand: var(--brand);
+	--color-brand-text: var(--brand-text);
+	--color-tag: var(--tag);
+	--color-tag-text: var(--tag-text);
+	--color-positive: var(--positive);
+	--color-negative: var(--negative);
+	--color-warning: var(--warning);
+	--color-danger: var(--danger);
+}
+
+/* Element defaults live in the base layer so component utilities (button sizes, tab variants,
+   outline-none on menu items) override them. */
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+
+		box-sizing: border-box;
+		scrollbar-color: var(--selected) transparent;
+	}
+
+	body {
+		@apply bg-background text-foreground;
+
+		margin: 0;
+		min-width: 320px;
+		font-size: 14px;
+		line-height: 22px;
+	}
+
+	button {
+		font: inherit;
+	}
+
+	code,
+	pre,
+	kbd,
+	samp {
+		font-family: var(--font-mono);
+	}
+
+	/* lucide icons share the visual system's 1.6 stroke. */
+	svg.lucide {
+		stroke-width: 1.6;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--brand-text);
+		outline-offset: 4px;
+	}
+
+	input:-webkit-autofill,
+	textarea:-webkit-autofill {
+		-webkit-text-fill-color: var(--text);
+		box-shadow: 0 0 0 1000px var(--surface-input) inset;
+		caret-color: var(--text);
+	}
+}

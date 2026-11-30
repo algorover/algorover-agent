@@ -1,0 +1,46 @@
+{
+  "_meta": {
+    "algorover/view": {
+      "kind": "incident",
+      "view_id": "view_00000000000000000000000000000009"
+    }
+  },
+  "content": [
+    {
+      "text": "AlgoRover recent failures: 1 in the last 72 hours; the user picks one in the card.",
+      "type": "text"
+    }
+  ],
+  "structuredContent": {
+    "access": "owner",
+    "conflict": false,
+    "kind": "incident",
+    "model_summary": "",
+    "revision": 0,
+    "state": {
+      "explanation": null,
+      "failures": [
+        {
+          "code": "market_data_network_unreachable",
+          "effect": "known_no_effect",
+          "job_ref": "job_aaaaaaaaaaaaaaaaaaaaaaaa",
+          "kind": "backtest.start",
+          "mode": null,
+          "occurred_at": "2026-10-15T00:00:00Z",
+          "phase": "job_execute",
+          "reference": "job_aaaaaaaaaaaaaaaaaaaaaaaa",
+          "source": "product_job",
+          "state": "failed",
+          "strategy": "trend_alpha",
+          "venue": null
+        }
+      ],
+      "reference": null,
+      "refreshed_at": 1800000030.0,
+      "truncated": false,
+      "unavailable": null
+    },
+    "status": "ready",
+    "view_id": "view_00000000000000000000000000000009"
+  }
+}

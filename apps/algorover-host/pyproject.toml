@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "algorover-runtime-host"
+version = "0.1.0"
+description = "Bundled-Python AlgoRover Runtime Host"
+requires-python = ">=3.12"
+dependencies = ["algorover-core==0.1.0"]
+
+[project.scripts]
+algorover-runtime-contracts = "algorover_runtime_host.contracts.generate:main"
+algorover-runtime-host = "algorover_runtime_host.host_main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/algorover_runtime_host"]

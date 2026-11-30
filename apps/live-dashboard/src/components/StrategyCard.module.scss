@@ -1,0 +1,647 @@
+.root {
+	display: flex;
+	min-width: 320px;
+	min-height: 390px;
+	flex-direction: column;
+	overflow: visible;
+	border: 1px solid var(--divider);
+	border-radius: 14px;
+	background: var(--surface);
+	transition: border-color 160ms ease;
+}
+
+/* At least 390px and as tall as its grid row: a long title or wrapped tags make the card (and its
+   row) taller instead of squeezing the metrics out of view. */
+.fixedHeight {
+	height: 100%;
+	min-height: 390px;
+}
+
+.equalHeight {
+	height: 100%;
+}
+
+.root:hover {
+	border-color: var(--border-strong);
+}
+
+.root > .header {
+	display: grid;
+	gap: 16px;
+	padding: 20px 20px 0;
+}
+
+.statusRow,
+.versionStatus,
+.footer {
+	display: flex;
+	align-items: center;
+}
+
+.statusRow {
+	min-height: 28px;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.versionStatus {
+	min-width: 0;
+	gap: 8px;
+	color: var(--text-muted);
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 20px;
+}
+
+.installed,
+.available {
+	width: fit-content;
+	max-width: 100%;
+	border-radius: 4px;
+	background: var(--hover);
+	padding: 0 8px;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 20px;
+}
+
+.facts > span {
+	width: fit-content;
+	max-width: 100%;
+	border: 1px solid var(--divider);
+	border-radius: 999px;
+	padding: 0 8px;
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 20px;
+}
+
+.installed {
+	color: var(--brand-text);
+}
+
+.available {
+	color: var(--text-secondary);
+}
+
+/* Redeem-code strategies: same flat card as the rest; the badge and hint carry the distinction. */
+.redeemCard {
+	border-color: var(--divider);
+}
+
+.redeemCard:hover {
+	border-color: var(--border-strong);
+}
+
+.accessBadges {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	gap: 6px;
+}
+
+.redeemBadge,
+.unlockedBadge {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	border-radius: 4px;
+	background: var(--hover);
+	padding: 0 8px;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 20px;
+	white-space: nowrap;
+}
+
+.redeemBadge {
+	color: var(--warning);
+}
+
+.unlockedBadge {
+	color: var(--brand-text);
+}
+
+.redeemHint,
+.redeemValid {
+	margin: 12px 20px 0;
+	border-radius: 8px;
+	background: transparent;
+	padding: 6px 10px;
+	color: var(--warning);
+	font-size: 12px;
+	line-height: 20px;
+}
+
+.redeemValid {
+	background: #ecfdf5;
+	color: #047857;
+}
+
+.deleteButton {
+	width: 32px;
+	height: 32px;
+	color: var(--text-muted);
+	opacity: 0.58;
+}
+
+.deleteButton:hover {
+	background: var(--negative-soft);
+	color: var(--negative);
+	opacity: 1;
+}
+
+.title {
+	display: -webkit-box;
+	overflow: hidden;
+	margin: 0;
+	color: var(--text);
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 26px;
+	overflow-wrap: anywhere;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+.description {
+	display: -webkit-box;
+	overflow: hidden;
+	min-height: 40px;
+	margin: 8px 0 0;
+	color: var(--text-muted);
+	font-size: 12px;
+	line-height: 20px;
+	overflow-wrap: anywhere;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+.content {
+	display: flex;
+	min-height: 0;
+	flex: 1;
+	flex-direction: column;
+	gap: 16px;
+	padding: 16px 20px 0;
+}
+
+.facts {
+	display: flex;
+	flex-wrap: wrap;
+	align-content: flex-start;
+	gap: 6px;
+}
+
+.facts > span {
+	overflow: hidden;
+	background: transparent;
+	color: var(--text-secondary);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.facts .riskAggressive {
+	border-color: var(--negative-border);
+	color: var(--negative);
+}
+
+.facts .capacity {
+	border-color: var(--divider);
+	color: var(--text-secondary);
+}
+
+.tags {
+	display: grid;
+	gap: 10px;
+	margin: 0;
+}
+
+.metrics {
+	display: grid;
+	overflow: hidden;
+
+	/* overflow: hidden makes this the one block a short card could shrink; it never gives up height. */
+	flex-shrink: 0;
+	margin: 0;
+	border: 1px solid var(--divider);
+	border-radius: 10px;
+	background: var(--surface-input);
+}
+
+.threeMetrics {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.twoMetrics {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.metrics > div {
+	min-width: 0;
+	padding: 12px 5px;
+	text-align: center;
+}
+
+.metrics > div + div {
+	border-left: 1px solid var(--divider);
+}
+
+.metrics dt {
+	color: var(--text-muted);
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 20px;
+}
+
+.metrics dd {
+	width: 100%;
+	max-width: none;
+	overflow: hidden;
+	margin: 4px 0 0;
+	color: var(--text);
+	font-size: 16px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	line-height: 24px;
+	text-align: center;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.metrics dd:focus-visible {
+	border-radius: 4px;
+	outline: 2px solid var(--brand-text);
+	outline-offset: 2px;
+}
+
+.metricTooltip {
+	max-width: min(260px, calc(100vw - 24px));
+	font-size: 14px;
+	font-variant-numeric: tabular-nums;
+}
+
+.metrics .positiveMetric {
+	color: var(--brand-text);
+}
+
+.metrics .negativeMetric {
+	color: var(--negative);
+}
+
+.footer {
+	flex-wrap: wrap;
+	justify-content: flex-start;
+	gap: 8px;
+	margin-top: auto;
+	padding: 16px 20px 18px;
+}
+
+.secondaryAction {
+	min-width: 96px;
+}
+
+.primaryAction {
+	min-width: 112px;
+}
+
+/* Redeem first: the outline/secondary look, so the green fill stays for direct installs. */
+.primaryAction.redeemAction {
+	border-color: var(--control-border);
+	background: var(--surface-input);
+	color: var(--text);
+}
+
+.primaryAction.redeemAction:hover {
+	border-color: var(--border-strong);
+	background: var(--hover);
+}
+
+/* Marketplace and downloaded strategies share the same scan-friendly card. */
+.catalogCard {
+	position: relative;
+	min-height: 440px;
+	background: var(--surface);
+}
+
+.catalogCard[role="button"] {
+	cursor: pointer;
+}
+
+.catalogCard[role="button"]:focus-visible {
+	outline: 2px solid var(--brand-text);
+	outline-offset: 3px;
+}
+
+.catalogCard.fixedHeight {
+	height: 100%;
+	min-height: 390px;
+}
+
+.catalogCard > .header {
+	gap: 0;
+	padding: 24px 24px 0;
+}
+
+.catalogCard .versionStatus {
+	display: none;
+}
+
+.catalogCard .statusRow {
+	min-height: 0;
+	margin-bottom: 0;
+}
+
+.catalogCard .title {
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 28px;
+}
+
+.catalogCard .description {
+	min-height: 22px;
+	margin-top: 8px;
+	color: var(--text-secondary);
+	font-size: 14px;
+	line-height: 22px;
+	-webkit-line-clamp: 1;
+}
+
+.catalogCard .content {
+	min-width: 0;
+	min-height: auto;
+	gap: 12px;
+	padding: 12px 24px 0;
+}
+
+.catalogCard .facts > span {
+	border: 0;
+	border-radius: 4px;
+	background: var(--tag);
+	color: var(--tag-text);
+	font-weight: 500;
+}
+
+.catalogCard .facts > .riskAggressive {
+	background: var(--negative-soft);
+	color: var(--negative);
+}
+
+.catalogCard .redeemBadge {
+	border-radius: 0 14px 0 10px;
+	background: var(--brand);
+	padding: 7px 14px;
+	color: var(--brand-ink);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.catalogCard .accessBadges {
+	position: absolute;
+	top: -1px;
+	right: -1px;
+	z-index: 1;
+}
+
+.catalogCard .unlockedBadge {
+	background: var(--brand-soft);
+	color: var(--brand-text);
+}
+
+.catalogCard .venue {
+	display: flex;
+	min-width: 0;
+	align-items: center;
+	gap: 4px;
+	margin: 0;
+	color: var(--text-secondary);
+	font-size: 13px;
+	line-height: 20px;
+	white-space: nowrap;
+}
+
+.catalogCard .assetIcon {
+	display: inline-flex;
+	width: 24px;
+	height: 24px;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	margin-right: 4px;
+	border-radius: 50%;
+	background: var(--tag);
+	color: var(--tag-text);
+	font-size: 10px;
+	font-weight: 700;
+}
+
+.catalogCard .assetIcon svg {
+	display: block;
+	width: 24px;
+	height: 24px;
+}
+
+.catalogCard .assetList {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.catalogCard .extraVenues {
+	display: inline-block;
+	margin-left: 6px;
+	border-radius: 4px;
+	background: var(--tag);
+	padding: 0 6px;
+	color: var(--tag-text);
+	cursor: help;
+}
+
+.catalogCard .extraVenues:focus-visible {
+	outline: 2px solid var(--brand-text);
+}
+
+.catalogCard .metrics {
+	display: flex;
+	flex-shrink: 0;
+	overflow: visible;
+	align-items: flex-start;
+	justify-content: space-between;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+}
+
+.catalogCard .metrics > div {
+	min-width: 0;
+	flex: 1;
+	padding: 4px 0 0;
+	text-align: left;
+}
+
+.catalogCard .metrics > div + div {
+	border-left: 0;
+	padding-left: 0;
+}
+
+.catalogCard .metrics > div:nth-child(2) {
+	text-align: center;
+}
+
+.catalogCard .metrics > div:nth-child(3) {
+	text-align: right;
+}
+
+.catalogCard .metrics dd {
+	margin: 0;
+	font-size: 21px;
+	line-height: 30px;
+	text-align: inherit;
+}
+
+.catalogCard .metrics .positiveMetric {
+	color: var(--positive);
+}
+
+.catalogCard .metrics dt {
+	display: inline-block;
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	vertical-align: bottom;
+	margin-top: 4px;
+	border-bottom: 1px dashed var(--text-muted);
+	cursor: help;
+	font-size: 12px;
+	line-height: 18px;
+}
+
+.catalogCard .metrics dt:focus-visible {
+	border-radius: 2px;
+	outline: 2px solid var(--brand-text);
+	outline-offset: 2px;
+}
+
+.catalogCard .details {
+	display: grid;
+	gap: 8px;
+	margin-top: 8px;
+	margin-bottom: 0;
+	font-size: 12px;
+	line-height: 20px;
+}
+
+.catalogCard .details > div {
+	display: grid;
+	min-width: 0;
+	grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+	gap: 12px;
+}
+
+.catalogCard .details dt {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--text-secondary);
+}
+
+.catalogCard .details dd {
+	min-width: 0;
+	width: 100%;
+	max-width: none;
+	overflow: hidden;
+	margin: 0;
+	color: var(--text);
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	text-align: right;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.catalogCard .footer {
+	flex-wrap: nowrap;
+	padding: 18px 24px 24px;
+}
+
+.catalogCard .footer > button {
+	min-width: 0;
+	flex: 1;
+	justify-content: center;
+	border: 0;
+	background: var(--surface-input);
+	color: var(--text);
+	font-size: 14px;
+}
+
+.catalogCard .footer > button:hover {
+	background: var(--hover);
+}
+
+.catalogCard .footer > button:disabled {
+	background: var(--surface-input);
+	color: var(--text-disabled);
+}
+
+.catalogCard .footer > button:focus-visible {
+	outline-color: var(--brand-text);
+}
+
+.catalogCard .redeemValid {
+	background: var(--brand-soft);
+	color: var(--brand-text);
+}
+
+@container (min-width: 1000px) {
+	.equalHeight .title {
+		min-height: calc(2 * 26px);
+	}
+
+	.equalHeight .facts {
+		min-height: 51px;
+	}
+
+	.catalogCard.equalHeight .title,
+	.catalogCard.equalHeight .facts {
+		min-height: 0;
+	}
+}
+
+@media (max-width: 760px) {
+	.root {
+		min-width: 0;
+		min-height: auto;
+	}
+
+	.fixedHeight {
+		height: auto;
+	}
+
+	.equalHeight {
+		height: auto;
+	}
+
+	.catalogCard.fixedHeight {
+		height: auto;
+	}
+
+	.root > .header,
+	.content,
+	.footer {
+		padding-inline: 16px;
+	}
+
+	.catalogCard > .header,
+	.catalogCard .content,
+	.catalogCard .footer {
+		padding-inline: 16px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.root {
+		transition: none;
+	}
+}

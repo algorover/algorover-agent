@@ -1,0 +1,55 @@
+{
+  "_meta": {
+    "algorover/view": {
+      "kind": "backtest",
+      "view_id": "view_00000000000000000000000000000005"
+    }
+  },
+  "content": [
+    {
+      "text": "AlgoRover backtest job_aaaaaaaaaaaaaaaaaaaaaaaa failed: market_data_network_unreachable.",
+      "type": "text"
+    }
+  ],
+  "structuredContent": {
+    "access": "owner",
+    "conflict": false,
+    "kind": "backtest",
+    "model_summary": "AlgoRover backtest job_aaaaaaaaaaaaaaaaaaaaaaaa failed: market_data_network_unreachable.",
+    "revision": 0,
+    "state": {
+      "cancel_error": null,
+      "job": {
+        "failure": {
+          "category": "network",
+          "code": "market_data_network_unreachable",
+          "diagnostic_id": "diag_1",
+          "effect": "known_no_effect",
+          "retry_safe": true,
+          "venue": "BINANCE"
+        },
+        "progress": {
+          "completed_units": 1,
+          "parameters": {
+            "done": 1,
+            "instrument": "BTCUSDT-PERP.BINANCE",
+            "total": 2
+          },
+          "stage": "downloading_data",
+          "total_units": 3
+        },
+        "run_ref": null,
+        "state": "failed"
+      },
+      "job_ref": "job_aaaaaaaaaaaaaaaaaaaaaaaa",
+      "profile": "live",
+      "refreshed_at": 1800000030.0,
+      "result": null,
+      "result_error": null,
+      "run_ref": null,
+      "unavailable": null
+    },
+    "status": "failed",
+    "view_id": "view_00000000000000000000000000000005"
+  }
+}

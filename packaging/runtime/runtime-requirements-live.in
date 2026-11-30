@@ -1,0 +1,16 @@
+# Shared NautilusTrader 1.228.0 dependencies plus Live-only execution/UI dependencies.
+click>=8.0.0,<9.0.0
+fsspec>=2025.2.0,<=2026.2.0
+msgspec>=0.21.1,<1.0.0
+numpy>=1.26.4
+pandas>=2.3.3,<3.0.0
+portion>=2.6.1
+pyarrow>=23.0.1
+pytz>=2026.2
+uvloop==0.22.1; sys_platform != "win32"
+longbridge==4.5.0; sys_platform != "linux"
+coinbase-advanced-py==2.0.0rc1; sys_platform != "darwin" or platform_machine != "x86_64"
+aiohttp==3.14.3; sys_platform != "darwin" or platform_machine != "x86_64"
+matplotlib==3.10.8
+tqdm>=4.67.3,<5
+eth-account==0.13.7

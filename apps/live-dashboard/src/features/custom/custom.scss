@@ -1,0 +1,484 @@
+.custom-card-revision {
+	font-family: var(--font-mono);
+	font-size: 12px;
+	line-height: 20px;
+	color: var(--text-secondary);
+}
+
+.custom-card-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.custom-card-tag {
+	padding: 0 8px;
+	border-radius: 4px;
+	background: var(--hover);
+	color: var(--text-secondary);
+	font-size: 12px;
+	line-height: 20px;
+}
+
+.custom-card-running {
+	color: var(--brand-text);
+}
+
+.custom-card-draft {
+	color: var(--warning);
+}
+
+.custom-card-submitted {
+	color: var(--brand-text);
+}
+
+.custom-name-line {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem;
+	min-width: 0;
+	font-size: 0.85rem;
+}
+
+.custom-revision {
+	font-family: var(--font-mono);
+	font-size: 0.8rem;
+	color: var(--muted-foreground);
+}
+
+.custom-muted {
+	margin: 0;
+	font-size: 0.75rem;
+	color: var(--muted-foreground);
+}
+
+.custom-detail {
+	display: grid;
+	gap: 1rem;
+}
+
+.custom-back {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	width: max-content;
+	border: 0;
+	background: transparent;
+	color: var(--text-secondary);
+	font-size: 12px;
+	line-height: 20px;
+	cursor: pointer;
+}
+
+.custom-detail-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.custom-base-name {
+	margin: 0;
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 32px;
+}
+
+.custom-detail-actions,
+.custom-notice-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.custom-notice {
+	gap: 0.75rem;
+	padding: 0.85rem 1rem;
+	font-size: 0.85rem;
+
+	ul {
+		margin: 0;
+		padding-left: 1.1rem;
+	}
+}
+
+.custom-notice-warning {
+	border-color: var(--warning-border);
+	background: var(--warning-soft);
+}
+
+.custom-notice-error {
+	border-color: var(--negative-border);
+	background: var(--negative-soft);
+}
+
+.custom-summary-input {
+	min-width: 14rem;
+	max-width: 28rem;
+}
+
+.custom-parameters {
+	gap: 0.75rem;
+	padding: 1rem;
+	container-type: inline-size;
+
+	table {
+		width: 100%;
+		table-layout: fixed;
+		border-collapse: collapse;
+		font-size: 0.85rem;
+	}
+
+	// Values get the larger share; descriptions wrap (and fold) instead of widening their column.
+	.custom-parameter-name {
+		width: 38%;
+	}
+
+	th,
+	td {
+		padding: 0.45rem 0.5rem;
+		border-bottom: 1px solid var(--border);
+		text-align: left;
+		vertical-align: top;
+	}
+
+	th code {
+		overflow-wrap: anywhere;
+	}
+
+	.custom-description {
+		margin: 0.2rem 0 0;
+		font-weight: 400;
+		color: var(--muted-foreground);
+		overflow-wrap: anywhere;
+
+		&.folded {
+			display: -webkit-box;
+			overflow: hidden;
+			-webkit-box-orient: vertical;
+			-webkit-line-clamp: 2;
+			line-clamp: 2;
+		}
+	}
+
+	.custom-description-toggle {
+		padding: 0;
+		border: 0;
+		background: none;
+		font-size: 0.75rem;
+		font-weight: 400;
+		color: var(--brand-text);
+		cursor: pointer;
+	}
+
+	.custom-value-number {
+		max-width: 16rem;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.custom-value-boolean {
+		width: 8rem;
+		height: 2.25rem;
+		color: var(--foreground);
+	}
+
+	.custom-value-text {
+		display: block;
+		width: 100%;
+		min-width: 0;
+		min-height: 2.25rem;
+		padding: 0.4rem 0.75rem;
+		border: 1px solid var(--input);
+		border-radius: 9px;
+		background: var(--surface-input);
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		line-height: 1.35;
+		overflow-wrap: anywhere;
+		resize: none;
+		overflow: hidden;
+		outline: none;
+		transition:
+			border-color 0.15s,
+			box-shadow 0.15s;
+
+		&:focus-visible {
+			border-color: var(--ring);
+			box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 50%, transparent);
+		}
+
+		&[aria-invalid="true"] {
+			border-color: var(--negative);
+		}
+	}
+
+	// Long JSON stops growing after about twelve lines and scrolls instead.
+	.custom-value-json {
+		max-height: 17rem;
+		overflow-y: auto;
+		white-space: pre-wrap;
+	}
+
+	// Narrow: name and description above, the editor across the full width below.
+	@container (max-width: 40rem) {
+		table,
+		tbody,
+		tr,
+		th,
+		td {
+			display: block;
+			width: 100%;
+		}
+
+		colgroup,
+		thead {
+			display: none;
+		}
+
+		tr {
+			padding: 0.5rem 0;
+			border-bottom: 1px solid var(--border);
+		}
+
+		th,
+		td {
+			padding: 0.2rem 0;
+			border-bottom: 0;
+		}
+	}
+}
+
+.custom-invalid {
+	font-size: 0.75rem;
+	color: var(--negative);
+}
+
+.custom-effective {
+	display: block;
+	font-size: 0.75rem;
+	color: var(--warning, var(--muted-foreground));
+}
+
+// The market of a one-market preset: chosen here, shown as the change per exchange before it is applied.
+.custom-market {
+	display: grid;
+	gap: 0.6rem;
+	padding: 0.75rem;
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	font-size: 0.85rem;
+
+	.custom-market-head,
+	.custom-market-fields,
+	.custom-market-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.4rem 0.75rem;
+	}
+
+	.custom-market-field {
+		display: grid;
+		gap: 0.25rem;
+		font-size: 0.78rem;
+		color: var(--muted-foreground);
+
+		.ui-select-trigger {
+			min-width: 10rem;
+			height: 2.25rem;
+			color: var(--foreground);
+		}
+	}
+
+	.custom-market-venues {
+		th:first-child {
+			width: 7rem;
+		}
+
+		code {
+			font-size: 0.78rem;
+			overflow-wrap: anywhere;
+		}
+
+		tr.removed code {
+			text-decoration: line-through;
+			color: var(--muted-foreground);
+		}
+
+		em {
+			font-size: 0.75rem;
+			font-style: normal;
+			color: var(--negative);
+		}
+	}
+
+	.custom-market-change {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.25rem;
+	}
+
+	// The package's other presets in a plan: which change with the market and which stay.
+	.custom-market-presets {
+		display: grid;
+		gap: 0.25rem;
+		overflow-wrap: anywhere;
+
+		p {
+			margin: 0;
+		}
+	}
+
+	.custom-market-confirm {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.5rem;
+	}
+
+	.custom-market-actions span {
+		margin-right: auto;
+	}
+}
+
+.custom-value-chosen {
+	display: block;
+	font-size: 0.8rem;
+	overflow-wrap: anywhere;
+}
+
+.custom-history {
+	display: grid;
+	gap: 0.6rem;
+}
+
+.custom-revision-row {
+	gap: 0.4rem;
+	padding: 0.85rem 1rem;
+	font-size: 0.85rem;
+
+	p {
+		margin: 0;
+	}
+
+	&.focused {
+		border-color: var(--border-strong);
+	}
+}
+
+.custom-revision-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.custom-changes {
+	margin: 0;
+	padding-left: 1.1rem;
+	font-size: 0.8rem;
+}
+
+.custom-files {
+	gap: 0.6rem;
+	padding: 1rem;
+	font-size: 0.85rem;
+}
+
+.custom-path {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+
+	code {
+		padding: 0.3rem 0.5rem;
+		border: 1px solid var(--border);
+		border-radius: 8px;
+		background: var(--surface-input);
+		color: var(--text);
+		font-family: var(--font-mono);
+		font-size: 12px;
+		line-height: 20px;
+		word-break: break-all;
+	}
+}
+
+.custom-label-field {
+	display: grid;
+	gap: 0.35rem;
+	margin: 1rem 0;
+	font-size: 0.85rem;
+
+	small {
+		color: var(--muted-foreground);
+	}
+
+	.custom-label-over {
+		color: var(--negative);
+	}
+}
+
+.custom-submit-description {
+	width: 100%;
+	min-height: 6rem;
+	padding: 0.5rem 0.75rem;
+	border: 1px solid var(--input, var(--border));
+	border-radius: 0.375rem;
+	background: transparent;
+	font: inherit;
+	font-size: 0.85rem;
+	resize: vertical;
+}
+
+.custom-submit-short {
+	min-height: 4rem;
+}
+
+.custom-submit-label {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.75rem;
+
+	em {
+		margin-left: 0.35rem;
+		color: var(--muted-foreground);
+		font-size: 0.75rem;
+		font-style: normal;
+	}
+
+	small {
+		flex: none;
+		font-variant-numeric: tabular-nums;
+	}
+}
+
+.custom-submit-language {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	margin: 1rem 0 0;
+	font-size: 0.85rem;
+}
+
+.custom-submit-form {
+	max-height: min(62vh, 36rem);
+	margin: 0 -0.25rem;
+	padding: 0 0.25rem;
+	overflow-y: auto;
+}
+
+.custom-submit-note {
+	margin: 0.75rem 0 0;
+}
+
+.custom-submit-error {
+	margin: 0 0 0.75rem;
+	color: #b91c1c;
+	font-size: 0.8rem;
+}

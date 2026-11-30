@@ -1,0 +1,4 @@
+# Preserve bytes if inspecting historical Runtime artifacts; current dist output is ignored.
+dist/runtime-artifacts/**/runtime.zip -filter -diff -merge -text
+dist/runtime-artifacts/**/RUNTIME.json -text
+dist/runtime-artifacts/**/build-receipt.json -text

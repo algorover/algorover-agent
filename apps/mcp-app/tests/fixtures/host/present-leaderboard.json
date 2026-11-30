@@ -1,0 +1,122 @@
+{
+  "_meta": {
+    "algorover/view": {
+      "kind": "leaderboard",
+      "view_id": "view_00000000000000000000000000000010"
+    }
+  },
+  "content": [
+    {
+      "text": "AlgoRover leaderboard by return, page 1 of 12 strategies (Marketplace order, not a recommendation): 1. strategy-0@1.0.0 (redeem code, locked); 2. strategy-1@1.0.0 (redeem code, unlocked); 3. strategy-2@1.0.0; 4. strategy-3@1.0.0; 5. strategy-4@1.0.0.",
+      "type": "text"
+    }
+  ],
+  "structuredContent": {
+    "access": "owner",
+    "conflict": false,
+    "kind": "leaderboard",
+    "model_summary": "",
+    "revision": 0,
+    "state": {
+      "access": null,
+      "locale": "zh-CN",
+      "page": 1,
+      "query": "",
+      "refreshed_at": 1800000030.0,
+      "sort": "return",
+      "strategies": [
+        {
+          "access_mode": "redeem_code",
+          "backtest_end": null,
+          "backtest_start": null,
+          "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "entitled": false,
+          "max_drawdown_pct": 5,
+          "name": "Strategy 0",
+          "return_pct": 20,
+          "risk_profile": "balanced",
+          "sharpe": 1.5,
+          "slug": "strategy-0",
+          "summary": "A bounded strategy.",
+          "venues": [
+            "BINANCE"
+          ],
+          "version": "1.0.0"
+        },
+        {
+          "access_mode": "redeem_code",
+          "backtest_end": null,
+          "backtest_start": null,
+          "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "entitled": true,
+          "max_drawdown_pct": 6,
+          "name": "Strategy 1",
+          "return_pct": 19,
+          "risk_profile": "balanced",
+          "sharpe": 1.4,
+          "slug": "strategy-1",
+          "summary": "A bounded strategy.",
+          "venues": [
+            "BINANCE"
+          ],
+          "version": "1.0.0"
+        },
+        {
+          "access_mode": "open",
+          "backtest_end": null,
+          "backtest_start": null,
+          "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "max_drawdown_pct": 7,
+          "name": "Strategy 2",
+          "return_pct": 18,
+          "risk_profile": "balanced",
+          "sharpe": 1.3,
+          "slug": "strategy-2",
+          "summary": "A bounded strategy.",
+          "venues": [
+            "BINANCE"
+          ],
+          "version": "1.0.0"
+        },
+        {
+          "access_mode": "open",
+          "backtest_end": null,
+          "backtest_start": null,
+          "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "max_drawdown_pct": 8,
+          "name": "Strategy 3",
+          "return_pct": 17,
+          "risk_profile": "balanced",
+          "sharpe": 1.2,
+          "slug": "strategy-3",
+          "summary": "A bounded strategy.",
+          "venues": [
+            "BINANCE"
+          ],
+          "version": "1.0.0"
+        },
+        {
+          "access_mode": "open",
+          "backtest_end": null,
+          "backtest_start": null,
+          "content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "max_drawdown_pct": 9,
+          "name": "Strategy 4",
+          "return_pct": 16,
+          "risk_profile": "balanced",
+          "sharpe": 1.1,
+          "slug": "strategy-4",
+          "summary": "A bounded strategy.",
+          "venues": [
+            "BINANCE"
+          ],
+          "version": "1.0.0"
+        }
+      ],
+      "total": 12,
+      "unavailable": null
+    },
+    "status": "ready",
+    "view_id": "view_00000000000000000000000000000010"
+  }
+}

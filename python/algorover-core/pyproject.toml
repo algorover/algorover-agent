@@ -1,0 +1,13 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "algorover-core"
+version = "0.1.0"
+description = "Shared backtest and durable job building blocks for AlgoRover runtimes"
+requires-python = ">=3.12"
+dependencies = ["algorover-backtest-core==0.1.0", "nautilus_trader==1.231.26"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/algorover_core"]

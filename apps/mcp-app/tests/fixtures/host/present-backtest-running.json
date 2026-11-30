@@ -1,0 +1,48 @@
+{
+  "_meta": {
+    "algorover/view": {
+      "kind": "backtest",
+      "view_id": "view_00000000000000000000000000000004"
+    }
+  },
+  "content": [
+    {
+      "text": "AlgoRover backtest view: running.",
+      "type": "text"
+    }
+  ],
+  "structuredContent": {
+    "access": "owner",
+    "conflict": false,
+    "kind": "backtest",
+    "model_summary": "",
+    "revision": 0,
+    "state": {
+      "cancel_error": null,
+      "job": {
+        "failure": null,
+        "progress": {
+          "completed_units": 1,
+          "parameters": {
+            "done": 1,
+            "instrument": "BTCUSDT-PERP.BINANCE",
+            "total": 2
+          },
+          "stage": "downloading_data",
+          "total_units": 3
+        },
+        "run_ref": null,
+        "state": "running"
+      },
+      "job_ref": "job_aaaaaaaaaaaaaaaaaaaaaaaa",
+      "profile": "live",
+      "refreshed_at": 1800000000.0,
+      "result": null,
+      "result_error": null,
+      "run_ref": null,
+      "unavailable": null
+    },
+    "status": "running",
+    "view_id": "view_00000000000000000000000000000004"
+  }
+}
